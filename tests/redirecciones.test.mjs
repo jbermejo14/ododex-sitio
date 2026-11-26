@@ -94,13 +94,29 @@ describe("leerRedirecciones", () => {
 
 describe("textoRedirects", () => {
   test("dos reglas generan cuatro líneas, exactas antes que comodines, y terminan en salto de línea", () => {
-    const texto = textoRedirects([REGLA, { desde: "/marca", hasta: "/es/llamadas-revision" }]);
+    const texto = textoRedirects([
+      { ...REGLA, conPagina: true },
+      { desde: "/marca", hasta: "/es/llamadas-revision", conPagina: true },
+    ]);
     assert.equal(
       texto,
       "/centros /es/itv/centros 301\n" +
         "/marca /es/llamadas-revision 301\n" +
         "/centros/* /es/itv/centros/:splat 301\n" +
         "/marca/* /es/llamadas-revision/:splat 301\n",
+    );
+  });
+
+  test("una regla de carpeta (sin página) solo escribe el comodín, tras las exactas", () => {
+    const texto = textoRedirects([
+      { desde: "/marca", hasta: "/es/llamadas-revision/marca", conPagina: false },
+      { ...REGLA, conPagina: true },
+    ]);
+    assert.equal(
+      texto,
+      "/centros /es/itv/centros 301\n" +
+        "/marca/* /es/llamadas-revision/marca/:splat 301\n" +
+        "/centros/* /es/itv/centros/:splat 301\n",
     );
   });
 
@@ -125,23 +141,24 @@ describe("comprobarRedirecciones", () => {
     escribir(path.join(dirItv, "index.html"));
   });
 
-  test("acepta un destino .html", () => {
+  test("acepta un destino .html y lo marca con página", () => {
     escribir(path.join(dirItv, "centros.html"));
-    assert.doesNotThrow(() => comprobarRedirecciones([REGLA], [destinoItv()], dirRaiz));
+    assert.deepEqual(comprobarRedirecciones([REGLA], [destinoItv()], dirRaiz), [{ ...REGLA, conPagina: true }]);
   });
 
-  test("acepta una carpeta con index.html", () => {
+  test("acepta una carpeta con index.html y la marca con página", () => {
     escribir(path.join(dirItv, "centros", "index.html"));
-    assert.doesNotThrow(() => comprobarRedirecciones([REGLA], [destinoItv()], dirRaiz));
+    assert.deepEqual(comprobarRedirecciones([REGLA], [destinoItv()], dirRaiz), [{ ...REGLA, conPagina: true }]);
   });
 
-  test("acepta una carpeta sin índice", () => {
+  test("acepta una carpeta sin índice y la marca sin página", () => {
     escribir(path.join(dirItv, "centros", "madrid.html"));
-    assert.doesNotThrow(() => comprobarRedirecciones([REGLA], [destinoItv()], dirRaiz));
+    assert.deepEqual(comprobarRedirecciones([REGLA], [destinoItv()], dirRaiz), [{ ...REGLA, conPagina: false }]);
   });
 
-  test("acepta la propia ruta de la sección usando su index.html", () => {
-    assert.doesNotThrow(() => comprobarRedirecciones([{ desde: "/itv", hasta: "/es/itv" }], [destinoItv()], dirRaiz));
+  test("acepta la propia ruta de la sección usando su index.html, con página", () => {
+    const regla = { desde: "/itv", hasta: "/es/itv" };
+    assert.deepEqual(comprobarRedirecciones([regla], [destinoItv()], dirRaiz), [{ ...regla, conPagina: true }]);
   });
 
   test("sin reglas no comprueba nada", () => {
@@ -234,6 +251,11 @@ describe("redirecciones reales contra las exportaciones en disco", () => {
     SEGMENTOS_RAIZ_SIMULADA.forEach((segmento) => fs.mkdirSync(path.join(dirRaiz, segmento), { recursive: true }));
     FICHEROS_RAIZ_SIMULADA.forEach((fichero) => escribir(path.join(dirRaiz, fichero)));
     const reglas = leerRedirecciones(path.join(DIR_BASE, "config", "redirecciones.json"));
-    comprobarRedirecciones(reglas, destinos, dirRaiz);
+    const comprobadas = comprobarRedirecciones(reglas, destinos, dirRaiz);
+    const porDesde = new Map(comprobadas.map((regla) => [regla.desde, regla]));
+    assert.ok(comprobadas.some(({ conPagina }) => conPagina === false));
+    assert.ok(comprobadas.some(({ conPagina }) => conPagina === true));
+    assert.equal(porDesde.get("/marca").conPagina, false);
+    assert.equal(porDesde.get("/centros").conPagina, true);
   });
 });

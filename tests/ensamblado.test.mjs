@@ -355,6 +355,16 @@ describe("ensamblar", () => {
       assert.ok(!fs.existsSync(path.join(tmp, "dist-itv", "_redirects")));
     });
 
+    test("una regla cuyo destino es solo una carpeta escribe únicamente el comodín", () => {
+      const opciones = prepararConWorker();
+      escribir(path.join(tmp, "multas", "out", "marcas", "seat.html"), "seat");
+      ensamblar({ ...opciones, redirecciones: [{ desde: "/marcas", hasta: "/es/multas/marcas" }] });
+      assert.equal(
+        fs.readFileSync(path.join(opciones.dist, "_redirects"), "utf8"),
+        "/marcas/* /es/multas/marcas/:splat 301\n",
+      );
+    });
+
     test("sin reglas no escribe _redirects", () => {
       const opciones = prepararConWorker();
       ensamblar({ ...opciones, redirecciones: [] });
