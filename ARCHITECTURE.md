@@ -670,6 +670,7 @@ Responsabilidad: leer, validar y convertir en texto las redirecciones de la raí
 
 ```js
 /** @typedef {{ desde: string, hasta: string }} Redireccion */
+/** @typedef {{ desde: string, hasta: string, conPagina: boolean }} RedireccionComprobada */
 /** @typedef {{ ruta: string, publicada: boolean, dirExportacion: string }} DestinoRedireccion */
 
 export const MAX_REGLAS_REDIRECCION = 100;
@@ -678,15 +679,23 @@ export const ESTADO_REDIRECCION = 301;
 /** Lee y valida config/redirecciones.json. Devuelve [] si el fichero no existe. */
 export function leerRedirecciones(ficheroConfig): Redireccion[]
 
-/** Texto de _redirects: primero las exactas "<desde> <hasta> 301" de todas las reglas y después las de comodín "<desde>/* <hasta>/:splat 301" (wrangler avisa de que las exactas detrás de un comodín son más lentas); termina en "\n". "" si no hay reglas. */
-export function textoRedirects(reglas: Redireccion[]): string
+/**
+ * Texto de _redirects: primero las exactas "<desde> <hasta> 301" de las reglas con `conPagina`, y después
+ * las de comodín "<desde>/* <hasta>/:splat 301" de todas (wrangler avisa de que las exactas detrás de un
+ * comodín son más lentas); termina en "\n". "" si no hay reglas.
+ */
+export function textoRedirects(reglas: RedireccionComprobada[]): string
 
 /**
- * Comprueba que cada regla apunta a algo que existe y no tapa nada de la raíz.
+ * Comprueba que cada regla apunta a algo que existe y no tapa nada de la raíz, y devuelve cada regla con
+ * `conPagina`: true si `hasta` es una página (`resto.html` o `resto/index.html`; con `resto` vacío,
+ * `index.html`), false si solo es una carpeta con páginas dentro (`/es/llamadas-revision/marca`).
  * dirRaizSalida: carpeta de salida del Worker principal ya ensamblada (dist/).
  */
-export function comprobarRedirecciones(reglas: Redireccion[], destinos: DestinoRedireccion[], dirRaizSalida: string): void
+export function comprobarRedirecciones(reglas: Redireccion[], destinos: DestinoRedireccion[], dirRaizSalida: string): RedireccionComprobada[]
 ```
+
+Sin `conPagina`, la regla exacta llevaría a un 404 (`/marca` → `/es/llamadas-revision/marca`, que no existe); por eso solo se escribe la de comodín (`/marca/*`). Corregido el 26/11/2026 tras el primer despliegue: 17 de las 43 reglas reales son de carpeta.
 
 Errores (`Error`, mensaje en español con el índice de la regla, su `desde` y cómo corregirlo):
 
@@ -700,13 +709,13 @@ Errores (`Error`, mensaje en español con el índice de la regla, su `desde` y c
 ### 12.4 Integración en `lib/ensamblado.mjs` y `scripts/construir.mjs`
 
 - `ensamblar` recibe la opción nueva `redirecciones` (array de `Redireccion`, por defecto `[]`) y se la pasa a `ensamblarPrincipal`.
-- `ensamblarPrincipal`, después de copiar raíz y secciones: si hay reglas, construye los `DestinoRedireccion` de **todas** las secciones (`ruta`, `publicada !== false`, `path.join(dirBase, proyecto, dirExportacionDeSeccion(seccion))`), llama a `comprobarRedirecciones(reglas, destinos, dir)` y escribe `dir/_redirects` con `textoRedirects`. Sin reglas no escribe el fichero.
+- `ensamblarPrincipal`, después de copiar raíz y secciones: si hay reglas, construye los `DestinoRedireccion` de **todas** las secciones (`ruta`, `publicada !== false`, `path.join(dirBase, proyecto, dirExportacionDeSeccion(seccion))`), llama a `comprobarRedirecciones(reglas, destinos, dir)` y escribe `dir/_redirects` con `textoRedirects` de las reglas comprobadas que devuelve. Sin reglas no escribe el fichero.
 - Los Workers de sección no reciben `_redirects`.
 - `construir.mjs` lee `config/redirecciones.json` con `leerRedirecciones` antes de compilar (un fallo de formato no debe costar minutos de compilación) y lo pasa a `ensamblar`.
 
 ### 12.5 Criterios de aceptación
 
-- `tests/redirecciones.test.mjs`: lectura correcta; fichero inexistente → `[]`; cada error de `leerRedirecciones`; límite de 100 (100 vale, 101 falla); texto exacto de `textoRedirects` con dos reglas y con ninguna; `comprobarRedirecciones` acepta destino `.html`, `index.html` de carpeta y carpeta sin índice, y falla en cada uno de los cuatro casos de 12.3, con la sección más larga ganando cuando dos rutas encajan.
+- `tests/redirecciones.test.mjs`: lectura correcta; fichero inexistente → `[]`; cada error de `leerRedirecciones`; límite de 100 (100 vale, 101 falla); texto exacto de `textoRedirects` con dos reglas con página, con una de carpeta (sin línea exacta) y con ninguna; `comprobarRedirecciones` acepta destino `.html` y `index.html` de carpeta (`conPagina: true`) y carpeta sin índice (`conPagina: false`), y con `resto` vacío e `index.html` da `conPagina: true`, y falla en cada uno de los cuatro casos de 12.3, con la sección más larga ganando cuando dos rutas encajan.
 - `tests/ensamblado.test.mjs`: `ensamblar` con reglas escribe `dist/_redirects` y no lo escribe en `dist-<worker>`; sin reglas no hay `_redirects`; con un destino inexistente lanza error.
 - `config/redirecciones.json` real pasa `leerRedirecciones` (prueba que lo lee del disco).
 - Tras desplegar: `curl -sI https://ododex.com/centros/murcia` responde 301 con `location: /es/itv/centros/murcia`, y el destino responde 200.
