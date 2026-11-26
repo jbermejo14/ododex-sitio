@@ -48,7 +48,8 @@
     "proyecto": "../zaratram-live",
     "nombre": "Tranvía de Zaragoza",
     "descripcion": "Próximos tranvías de la Línea 1 en cada parada, en tiempo real, con mapa y semáforo de salida.",
-    "worker": "ododex-tranvia-zaragoza"
+    "worker": "ododex-tranvia-zaragoza",
+    "publicada": false
   },
   {
     "ruta": "/es/zaragoza-bus",
@@ -56,7 +57,8 @@
     "nombre": "Autobús de Zaragoza",
     "descripcion": "Cuándo llega el próximo autobús urbano de Zaragoza a tu parada: busca por número de poste o por calle, con mapa.",
     "worker": "ododex-zaragoza-bus",
-    "anuncios": false
+    "anuncios": false,
+    "publicada": false
   },
   {
     "ruta": "/es/puntos-recarga",
