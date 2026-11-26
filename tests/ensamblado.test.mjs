@@ -328,6 +328,55 @@ describe("ensamblar", () => {
     assert.ok(!fs.existsSync(path.join(opciones.dist, "ads.txt")));
   });
 
+  describe("redirecciones", () => {
+    const SECCION_WORKER = { ruta: "/es/itv", proyecto: "itv", nombre: "ITV", descripcion: "Desc itv", worker: "ododex-itv" };
+    const REGLAS = [
+      { desde: "/radares", hasta: "/es/multas/radares" },
+      { desde: "/centros", hasta: "/es/itv/centros" },
+    ];
+
+    function prepararConWorker() {
+      const opciones = prepararBase();
+      escribir(path.join(tmp, "multas", "out", "radares.html"), "radares");
+      escribir(path.join(tmp, "itv", "out", "index.html"), "home itv");
+      escribir(path.join(tmp, "itv", "out", "centros.html"), "centros");
+      return { ...opciones, secciones: [...SECCIONES, SECCION_WORKER], redirecciones: REGLAS };
+    }
+
+    test("escribe _redirects en dist y no en la carpeta del worker", () => {
+      const opciones = prepararConWorker();
+      ensamblar(opciones);
+      assert.equal(
+        fs.readFileSync(path.join(opciones.dist, "_redirects"), "utf8"),
+        "/radares /es/multas/radares 301\n/centros /es/itv/centros 301\n" +
+          "/radares/* /es/multas/radares/:splat 301\n/centros/* /es/itv/centros/:splat 301\n",
+      );
+      assert.ok(fs.existsSync(path.join(tmp, "dist-itv", "_headers")));
+      assert.ok(!fs.existsSync(path.join(tmp, "dist-itv", "_redirects")));
+    });
+
+    test("sin reglas no escribe _redirects", () => {
+      const opciones = prepararConWorker();
+      ensamblar({ ...opciones, redirecciones: [] });
+      assert.ok(!fs.existsSync(path.join(opciones.dist, "_redirects")));
+      ensamblar({ ...opciones, redirecciones: undefined });
+      assert.ok(!fs.existsSync(path.join(opciones.dist, "_redirects")));
+    });
+
+    test("con un destino inexistente lanza error", () => {
+      const opciones = prepararConWorker();
+      const redirecciones = [{ desde: "/radares", hasta: "/es/multas/no-existe" }];
+      assert.throws(() => ensamblar({ ...opciones, redirecciones }), /Redirección 0 \("\/radares"\).*no existe/);
+    });
+
+    test("con solo de un worker no escribe _redirects en ninguna carpeta", () => {
+      const opciones = prepararConWorker();
+      ensamblar({ ...opciones, solo: "/es/itv" });
+      assert.ok(!fs.existsSync(path.join(tmp, "dist-itv", "_redirects")));
+      assert.ok(!fs.existsSync(path.join(opciones.dist, "_redirects")));
+    });
+  });
+
   test("se niega a vaciar una carpeta que no se llama dist", () => {
     const opciones = prepararBase();
     const otra = path.join(tmp, "otra");

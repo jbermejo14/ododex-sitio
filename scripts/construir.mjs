@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DIR_SALIDA, comandoCompilacion, ensamblar, leerOpcionSolo, leerProduccion, leerSecciones, textoAdsTxt } from "../lib/ensamblado.mjs";
+import { leerRedirecciones } from "../lib/redirecciones.mjs";
 
 const DIR_BASE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FLAG_SIN_COMPILAR = "--sin-compilar";
@@ -72,6 +73,7 @@ function construir() {
 
   // Se valida antes de compilar para no perder minutos de compilación por un valor mal escrito.
   textoAdsTxt(clienteAdsense);
+  const redirecciones = leerRedirecciones(path.join(DIR_BASE, "config", "redirecciones.json"));
   if (clienteAdsense === "") {
     avisarAdsenseVacio(sinCompilar);
   }
@@ -87,6 +89,7 @@ function construir() {
       origen,
       clienteAdsense,
       solo,
+      redirecciones,
     }),
   );
 }

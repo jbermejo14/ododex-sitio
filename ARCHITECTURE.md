@@ -678,7 +678,7 @@ export const ESTADO_REDIRECCION = 301;
 /** Lee y valida config/redirecciones.json. Devuelve [] si el fichero no existe. */
 export function leerRedirecciones(ficheroConfig): Redireccion[]
 
-/** Texto de _redirects: por regla, "<desde> <hasta> 301" y "<desde>/* <hasta>/:splat 301"; termina en "\n". "" si no hay reglas. */
+/** Texto de _redirects: primero las exactas "<desde> <hasta> 301" de todas las reglas y después las de comodín "<desde>/* <hasta>/:splat 301" (wrangler avisa de que las exactas detrás de un comodín son más lentas); termina en "\n". "" si no hay reglas. */
 export function textoRedirects(reglas: Redireccion[]): string
 
 /**
