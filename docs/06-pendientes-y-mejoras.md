@@ -45,7 +45,8 @@ Si el disco falla, se pierde casi todo el trabajo publicado. **Acción:**
   - configurar el mensaje de consentimiento del EEE (Privacidad y mensajes).
 - [ ] **Google Search Console:**
   - dar de alta `ododex.com` (verificación por DNS en Cloudflare);
-  - enviar los sitemaps de cada sección. Están enumerados en `https://ododex.com/robots.txt`.
+  - enviar los sitemaps de cada sección. Están enumerados en `https://ododex.com/robots.txt`;
+  - en el informe "No se ha encontrado (404)", pulsar **Validar corrección**: desde el 26/11/2026 las rutas sin prefijo (`/centros/…`, `/marca/…`, `/radares/…`, `/ciudades`, `/aviso-legal`) redirigen con 301. Las fichas ITV de "Excluida por una etiqueta noindex" son intencionadas: no hay que validarlas.
 - [ ] **Afiliación:**
   - darse de alta en Awin (compramostucoche, Línea Directa) y en carVertical;
   - pasar los códigos.

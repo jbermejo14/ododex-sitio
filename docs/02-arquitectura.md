@@ -70,6 +70,18 @@ Next.js exporta, por cada página, el `.html` y además ficheros `.txt` de RSC y
 
 En Windows, Next 16 escribe los ficheros de precarga de segmentos como carpetas (`__next.radares/$d$provincia/__PAGE__.txt`) en vez de como nombres con puntos. `aplanarSegmentosNext` los aplana al ensamblar. Sin esto, la navegación en cliente pide ficheros que no existen.
 
+## Rutas sin prefijo: `_redirects` del Worker principal
+
+Next.js incrusta en cada página un payload RSC (`self.__next_f.push(...)`) con el `href` de cada `<Link>` **sin** `basePath` (`"/centros/murcia"` en vez de `/es/itv/centros/murcia`). Googlebot extrae esas cadenas y las pide en la raíz, donde daban 404 (aviso de Search Console del 24/11/2026). No se puede evitar en las webs, así que el Worker `ododex` sirve un `_redirects` con 301 hacia la URL real:
+
+- la lista está en `config/redirecciones.json` (`desde` de un segmento → `hasta` dentro de una sección) y `lib/redirecciones.mjs` la convierte en `dist/_redirects` al ensamblar el Worker principal;
+- el ensamblado falla si un destino no existe en la exportación de su sección, si la sección no está publicada o si `desde` tapa algo de la raíz;
+- solo hay reglas para familias con un único dueño, más las legales (hacia `/es/multas/…` y `/fr/prix-carburants/…`); las ambiguas (slugs de ciudad de ZBE y eléctrico, `/provincia`, `/guia`, `/guide`, `/departement`) siguen en 404;
+- **si una web añade una ruta de primer nivel nueva**, añade su regla a `config/redirecciones.json` (máximo 100) y redespliega el Worker principal: `node scripts/construir.mjs --sin-compilar --solo /es/multas` y `node scripts/desplegar.mjs --solo /es/multas`;
+- `npm run preview` no aplica `_redirects`; para probarlas en local, `npx wrangler dev --config wrangler.jsonc --local`.
+
+Detalle en `ARCHITECTURE.md` §12.
+
 ## Proyecto `ododex-sitio` (el ensamblador)
 
 Es el único sitio desde el que se compila y publica. Estructura:

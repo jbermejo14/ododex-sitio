@@ -71,3 +71,11 @@ Registro de las decisiones importantes, con su motivo y las alternativas descart
 | Tranvía de Zaragoza: ruta **`/es/tranvia-zaragoza`** y sentido norte rotulado **«Parque Goya»** | Ruta explícita para SEO; rótulo pedido por el titular aunque la terminal es Avenida de la Academia | `/es/tranvia` |
 | ZFE: **datos de ejemplo con aviso y `noindex`** hasta cargar la Base Nationale des ZFE | No indexar restricciones inventadas; la estructura queda lista para el fichero oficial | Publicar sin aviso; esperar a tener datos para construir la web |
 | ZFE: calculadora con la **tabla oficial de deux-roues** y la **clase peor en años frontera** | La tabla simplificada pedida no cubre las motos; sin mes de matriculación, la clase segura es la peor | Aplicar a las motos la tabla de turismos |
+
+## 26/11/2026
+
+| Decisión | Motivo | Descartado |
+|---|---|---|
+| **301 en el Worker principal** (`_redirects`) para las rutas sin prefijo que Google saca del payload RSC de Next | Next guarda los `href` sin `basePath` y no se puede cambiar; la URL real existe, así que 301 y no 410; corrige toda la familia, no solo las URLs del aviso | Dejar los 404 (inocuos, pero gastan rastreo y ensucian Search Console); 410; quitar `<Link>` de todas las webs |
+| Sin regla para segmentos **ambiguos** (ciudades de ZBE y eléctrico, `/provincia`, guías) | Redirigir a una sección cualquiera llevaría a contenido equivocado | Elegir la primera sección de `secciones.json` |
+| Las fichas ITV **sin datos propios** siguen con `noindex, follow` y fuera del sitemap | Es intencionado (solo repetirían municipio y coordenadas); Search Console lo lista como exclusión informativa, no como error | Indexarlas; quitarlas de los listados |
