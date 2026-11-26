@@ -640,3 +640,73 @@ Seis secciones francesas se desplegaron copiando `out/` a mano, sin `construir.m
 - Se llama en `ensamblar` para cada carpeta de Worker (junto a `comprobarLimitesPages`) y en `desplegar.mjs` (`exigirPreparado`, con el cliente de `config/produccion.json`), de modo que también se frena un despliegue de una salida copiada a mano.
 - `construir.mjs` pasa además `NEXT_PUBLIC_SITE_ORIGIN` a cada compilación: cuatro proyectos franceses leen esa variable en lugar de `NEXT_PUBLIC_SITE_URL`.
 - Aceptación: `tests/salida-produccion.test.mjs` (salida correcta, página sin script, localhost en sitemap, páginas de error exentas, cliente vacío, límite de 5 ejemplos).
+
+## 12. Redirecciones de rutas sin prefijo (2026-11-26)
+
+### 12.1 Motivo
+
+Google Search Console marcó como 404 URLs como `/centros/murcia`, `/radares/zamora`, `/marca/kia`, `/ciudades` o `/aviso-legal`. No las enlaza ningún `href` del HTML ni ningún sitemap: salen del payload RSC que Next.js incrusta en cada página (`self.__next_f.push(...)`), que guarda el `href` de cada `<Link>` **sin** `basePath` (`"href":"/centros/murcia"`). Googlebot extrae esas cadenas de los scripts y las resuelve contra la raíz del dominio, donde llegan al Worker `ododex` y dan 404. No se puede corregir en las webs (Next guarda siempre el `href` sin `basePath`), así que se corrige en la raíz con redirecciones 301 hacia la URL real.
+
+Qué hace: el Worker principal sirve un `_redirects` (formato de Cloudflare, el mismo de Pages, que `wrangler deploy` sube desde la carpeta de assets) con una regla por familia de rutas de primer nivel que pertenece a una sola sección. Qué no hace:
+
+- No redirige segmentos ambiguos (presentes en varias secciones con contenido distinto): slugs de ciudad de `/es/zbe` y `/es/electrico-vs-gasolina`, `/provincia` (gasolineras y puntos de recarga), `/guia`, `/guide`, `/departement`, `/logos`. Siguen dando 404, que es inocuo.
+- Excepción deliberada: las legales (`/aviso-legal`, `/privacidad`, `/cookies`, `/mentions-legales`, `/confidentialite`) existen en casi todas las secciones con el mismo texto; van a las que ya enlazan las portadas (`/es/multas/…` y `/fr/prix-carburants/…`). `/marca` y `/campana` van a `/es/llamadas-revision` y no a `/en/recalls`.
+- No afecta al servidor local (`npm run preview` no aplica `_redirects`).
+- No toca los Workers de sección: sus routes de zona (`ododex.com/es/<sección>*`) nunca reciben estas URLs.
+
+### 12.2 Configuración (`config/redirecciones.json`)
+
+```json
+{ "reglas": [ { "desde": "/centros", "hasta": "/es/itv/centros" } ] }
+```
+
+- `desde`: un único segmento, `^/[a-z0-9-]+$`.
+- `hasta`: ruta sin barra final de una página o carpeta de una sección, `^(/[a-z0-9-]+)+$`.
+- Sin `desde` repetidos. Como mucho `MAX_REGLAS_REDIRECCION = 100` reglas (límite de Cloudflare de 100 reglas dinámicas; cada regla genera una dinámica y una estática, y el de estáticas es 2 000).
+
+### 12.3 Módulo `lib/redirecciones.mjs`
+
+Responsabilidad: leer, validar y convertir en texto las redirecciones de la raíz. Sin dependencias de otros módulos del proyecto (recibe ya calculado lo que necesita de las secciones), sin efectos salvo leer ficheros.
+
+```js
+/** @typedef {{ desde: string, hasta: string }} Redireccion */
+/** @typedef {{ ruta: string, publicada: boolean, dirExportacion: string }} DestinoRedireccion */
+
+export const MAX_REGLAS_REDIRECCION = 100;
+export const ESTADO_REDIRECCION = 301;
+
+/** Lee y valida config/redirecciones.json. Devuelve [] si el fichero no existe. */
+export function leerRedirecciones(ficheroConfig): Redireccion[]
+
+/** Texto de _redirects: por regla, "<desde> <hasta> 301" y "<desde>/* <hasta>/:splat 301"; termina en "\n". "" si no hay reglas. */
+export function textoRedirects(reglas: Redireccion[]): string
+
+/**
+ * Comprueba que cada regla apunta a algo que existe y no tapa nada de la raíz.
+ * dirRaizSalida: carpeta de salida del Worker principal ya ensamblada (dist/).
+ */
+export function comprobarRedirecciones(reglas: Redireccion[], destinos: DestinoRedireccion[], dirRaizSalida: string): void
+```
+
+Errores (`Error`, mensaje en español con el índice de la regla, su `desde` y cómo corregirlo):
+
+- `leerRedirecciones`: JSON inválido (con la ruta del fichero); falta `reglas` o no es un array; regla sin `desde`/`hasta` de tipo cadena; `desde` o `hasta` con formato no válido; `desde` repetido; más de `MAX_REGLAS_REDIRECCION` reglas.
+- `comprobarRedirecciones`:
+  1. `desde` choca con la raíz: en `dirRaizSalida` existe `<segmento>`, `<segmento>.html` o la carpeta `<segmento>` (así nunca se tapa `/es`, `/fr`, `/contacto`, `/brand`…).
+  2. `hasta` no está dentro de ninguna sección (`hasta === ruta` o empieza por `ruta + "/"`; si encajan varias, gana la ruta más larga).
+  3. La sección de destino tiene `publicada === false`.
+  4. El destino no existe en la exportación de la sección: con `resto = hasta` sin la `ruta`, debe existir `dirExportacion/resto.html`, `dirExportacion/resto/index.html` o la carpeta `dirExportacion/resto` (con `resto` vacío, `dirExportacion/index.html`). Si `dirExportacion` no existe, el mensaje dice que hay que compilar esa sección.
+
+### 12.4 Integración en `lib/ensamblado.mjs` y `scripts/construir.mjs`
+
+- `ensamblar` recibe la opción nueva `redirecciones` (array de `Redireccion`, por defecto `[]`) y se la pasa a `ensamblarPrincipal`.
+- `ensamblarPrincipal`, después de copiar raíz y secciones: si hay reglas, construye los `DestinoRedireccion` de **todas** las secciones (`ruta`, `publicada !== false`, `path.join(dirBase, proyecto, dirExportacionDeSeccion(seccion))`), llama a `comprobarRedirecciones(reglas, destinos, dir)` y escribe `dir/_redirects` con `textoRedirects`. Sin reglas no escribe el fichero.
+- Los Workers de sección no reciben `_redirects`.
+- `construir.mjs` lee `config/redirecciones.json` con `leerRedirecciones` antes de compilar (un fallo de formato no debe costar minutos de compilación) y lo pasa a `ensamblar`.
+
+### 12.5 Criterios de aceptación
+
+- `tests/redirecciones.test.mjs`: lectura correcta; fichero inexistente → `[]`; cada error de `leerRedirecciones`; límite de 100 (100 vale, 101 falla); texto exacto de `textoRedirects` con dos reglas y con ninguna; `comprobarRedirecciones` acepta destino `.html`, `index.html` de carpeta y carpeta sin índice, y falla en cada uno de los cuatro casos de 12.3, con la sección más larga ganando cuando dos rutas encajan.
+- `tests/ensamblado.test.mjs`: `ensamblar` con reglas escribe `dist/_redirects` y no lo escribe en `dist-<worker>`; sin reglas no hay `_redirects`; con un destino inexistente lanza error.
+- `config/redirecciones.json` real pasa `leerRedirecciones` (prueba que lo lee del disco).
+- Tras desplegar: `curl -sI https://ododex.com/centros/murcia` responde 301 con `location: /es/itv/centros/murcia`, y el destino responde 200.
