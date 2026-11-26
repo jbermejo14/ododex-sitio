@@ -191,7 +191,7 @@ Responsabilidad: la portada y los ficheros comunes de `ododex.com/`.
   - Favicon `/ododex-favicon.svg`.
   - Script de tema idéntico al de las secciones: `localStorage['ododex-theme']`, `data-theme`, con `try/catch`.
   - Cabecera: logo claro y oscuro alternados por CSS según `data-theme`, y botón de tema accesible (`aria-label`, 44 × 44 px).
-  - `<main>`: H1 "Los datos de tu coche, claros.", un párrafo que explica qué es Ododex (sitio independiente, no oficial de la DGT ni de Hacienda), y la rejilla `<!-- SECCIONES -->`.
+  - `<main>`: H1 "Los datos de tu coche, claros.", un párrafo que explica qué es Ododex (sitio independiente, no oficial de la DGT ni de Hacienda), la rejilla `<!-- SECCIONES -->`, el hueco de anuncio y un bloque `.prose` escrito a mano (26/11/2026, porque la portada tenía 48 palabras y Google no la indexaba): "Qué puedes consultar" agrupado por situación (comprar o vender, repostar o cargar, carretera y ciudad, ITV) con enlaces a las páginas clave de cada sección; "De dónde salen los datos"; y "Gratis e independiente". Las cifras van redondeadas ("más de 11 000 estaciones") para que no caduquen con cada actualización; si una sección se oculta o cambia de ruta, hay que revisar este bloque a mano.
   - Pie: "Ododex" y los enlaces legales de la primera sección (`/es/multas/aviso-legal`, `/es/multas/privacidad` y `/es/multas/cookies`).
   - Sin JavaScript aparte del script de tema y del manejador del botón, en línea y cortos.
 - `raiz/404.html`: página de error en español con el mismo estilo, enlace a `/` y a cada sección escrito a mano. `meta robots noindex`.
