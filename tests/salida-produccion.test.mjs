@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { comprobarSalidaProduccion, rutasSinAnuncios } from "../lib/ensamblado.mjs";
+import { comprobarImagenesOg, comprobarSalidaProduccion, rutasSinAnuncios } from "../lib/ensamblado.mjs";
 
 const CLIENTE = "pub-1234567890123456";
 const SCRIPT = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456"></script>`;
@@ -117,5 +117,32 @@ describe("comprobarSalidaProduccion", () => {
   test("un cliente de AdSense mal escrito lanza error", () => {
     escribir("index.html", PAGINA_OK);
     assert.throws(() => comprobarSalidaProduccion(tmp, "xyz"), /Cliente de AdSense no válido/);
+  });
+});
+
+describe("comprobarImagenesOg", () => {
+  const OG = '<meta property="og:image" content="https://ododex.com/es/multas/brand/ododex-og.png"/>';
+
+  test("una salida con og:image en todas las páginas indexables devuelve cuántas revisó", () => {
+    escribir("index.html", `<html><head>${OG}</head></html>`);
+    escribir("es/multas/radares.html", `<html><head>${OG}</head></html>`);
+    escribir("sitemap.xml", "<loc>https://ododex.com/es/multas</loc>");
+    assert.deepEqual(comprobarImagenesOg(tmp), { revisadas: 2 });
+  });
+
+  test("una página indexable sin og:image lanza un error que nombra el fichero y cómo corregirlo", () => {
+    escribir("index.html", `<html><head>${OG}</head></html>`);
+    escribir("es/multas/radares/a-coruna.html", "<html><head></head></html>");
+    assert.throws(
+      () => comprobarImagenesOg(tmp),
+      (error) => error.message.includes("es/multas/radares/a-coruna.html: no declara og:image") && /openGraph/.test(error.message),
+    );
+  });
+
+  test("las páginas noindex y las de error no necesitan og:image", () => {
+    escribir("periodicidad/2002.html", '<html><head><meta name="robots" content="noindex, follow"/></head></html>');
+    escribir("404.html", "<html>404</html>");
+    escribir("_not-found/index.html", "<html>nf</html>");
+    assert.deepEqual(comprobarImagenesOg(tmp), { revisadas: 0 });
   });
 });

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { comprobarSalidaProduccion, dirSalidaDeWorker, leerOpcionSolo, leerProduccion, leerSecciones, rutasSinAnuncios, sufijoDeWorker } from "../lib/ensamblado.mjs";
+import { comprobarImagenesOg, comprobarSalidaProduccion, dirSalidaDeWorker, leerOpcionSolo, leerProduccion, leerSecciones, rutasSinAnuncios, sufijoDeWorker } from "../lib/ensamblado.mjs";
 
 const DIR_BASE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG_WRANGLER_PRINCIPAL = "wrangler.jsonc";
@@ -36,6 +36,7 @@ function exigirPreparado(worker, clienteAdsense, secciones) {
   }
   // Frena también salidas copiadas a mano sin pasar por construir.mjs.
   comprobarSalidaProduccion(salida, clienteAdsense, rutasSinAnuncios(secciones.filter((s) => s.worker === worker)));
+  comprobarImagenesOg(salida);
 }
 
 // Los datos del comando salen de nombres validados por leerSecciones, no de entrada externa.
