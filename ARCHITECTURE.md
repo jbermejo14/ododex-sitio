@@ -725,3 +725,84 @@ Errores (`Error`, mensaje en español con el índice de la regla, su `desde` y c
 - `tests/ensamblado.test.mjs`: `ensamblar` con reglas escribe `dist/_redirects` y no lo escribe en `dist-<worker>`; sin reglas no hay `_redirects`; con un destino inexistente lanza error.
 - `config/redirecciones.json` real pasa `leerRedirecciones` (prueba que lo lee del disco).
 - Tras desplegar: `curl -sI https://ododex.com/centros/murcia` responde 301 con `location: /es/itv/centros/murcia`, y el destino responde 200.
+
+## 13. Red francesa por departamento (2026-12-02)
+
+La auditoría del 23/11 (§7.2) marcó como pendiente enlazar entre sí las webs francesas. Hoy cada web francesa es una isla: `/fr/prix-carburants`, `/fr/radars`, `/fr/carte-grise` y `/fr/zfe` no enlazan a ninguna otra, y el pie de las demás lleva una lista escrita a mano.
+
+### 13.1 Qué hace y qué no
+
+- `scripts/generar-red-fr.mjs` lee los `sitemap.xml` compilados de las secciones francesas (`dist*/fr/<sección>/sitemap.xml`) y escribe `config/red-enlaces-fr.json`, **con el mismo formato (versión 1) que `config/red-enlaces.json`** (§10.2), versionado.
+- `construir.mjs` pasa `ODODEX_RED_ENLACES` con la ruta de `config/red-enlaces-fr.json` a las secciones cuya ruta empieza por `/fr/`, y la de `config/red-enlaces.json` a las demás. Así las webs francesas leen el fichero con el mismo código que las españolas.
+- Une por **código de departamento**, sin emparejamiento aproximado: los nombres salen de una tabla fija.
+- No toca la red española ni `generar-red.mjs`.
+- No hay páginas por departamento en `/fr/peages` ni en `/fr/carte-grise` (esta va por región): solo reciben enlaces y el pie.
+
+### 13.2 Tablas fijas (versionadas)
+
+- `config/departements-fr.json`: array de 101 objetos `{ "code": "01", "nom": "Ain", "slug": "ain", "regionSlug": "auvergne-rhone-alpes", "regionNom": "Auvergne-Rhône-Alpes" }`, en el orden de los códigos. Se genera **una vez** a partir de `../radars-fr/data/departements.json` (campos `code`, `name`, `regionSlug`, `regionName`). `slug` = nombre sin acentos, en minúsculas, apóstrofos y espacios cambiados por `-` (`Côte-d'Or` → `cote-d-or`). Prueba: los 101 `slug` existen como `/fr/prix-carburants/departement/<slug>` en el sitemap compilado de esa sección.
+- `config/zfe-fr-departements.json`: array `{ "slug", "code", "nom" }` de las ciudades ZFE de `/fr/zfe/<slug>`. `nom` es el nombre de la zona tal como lo publica `../zfe-fr/data/zfe-cities.json` (`zoneName`). Códigos: `grand-paris` 75, `lyon` 69, `marseille` 13, `toulouse` 31, `bordeaux` 33, `strasbourg` 67, `grenoble` 38, `montpellier` 34, `rouen` 76, `reims` 51. Prueba: cada `slug` existe en `../zfe-fr/data/zfe-cities.json` y cada `code` en la tabla de departamentos.
+
+### 13.3 Páginas y enlaces
+
+Páginas por departamento `D` (con `S` = slug y `R` = región de `D`):
+
+| Sección | Ruta de la página |
+|---|---|
+| Prix des carburants | `/fr/prix-carburants/departement/<S>` |
+| Radars | `/fr/radars/departement/<D>` |
+| Contrôle technique | `/fr/controle-technique/departement/<D>` |
+| Permis à points (stages) | `/fr/permis-points/stage/<D>-<slug propio>`: la ruta del sitemap que empieza por `/stage/<D>-` (si hay cero o más de una, ninguna) |
+| Carte grise | `/fr/carte-grise/region/<R>` |
+| ZFE | `/fr/zfe/<slug>` de las ciudades cuyo `code` es `D` |
+
+Enlaces que lleva cada página, en este orden fijo y solo si la página destino existe en su sitemap:
+
+| Página (clave) | Enlaces |
+|---|---|
+| carburants, radars, contrôle technique o stages de `D` | las otras tres de `D` (en el orden carburants, radars, contrôle technique, stages), luego carte grise de `R`, luego las ZFE de `D` |
+| ZFE de una ciudad | carburants, radars, contrôle technique y stages de su `D`, luego carte grise de `R` |
+
+Textos (sin artículos, para no equivocar el género ni la elisión):
+
+- « Prix des carburants : {nom} ({code}) »
+- « Radars : {nom} ({code}) »
+- « Contrôle technique : {nom} ({code}) »
+- « Stages de récupération de points : {nom} ({code}) »
+- « Carte grise : {regionNom} »
+- « Zone à faibles émissions : {nom de la ZFE} »
+
+`secciones` del fichero: las secciones `/fr/` publicadas con `enPortada !== false`, en el orden de `secciones.json` (para el pie). `generado`: fecha ISO de la ejecución.
+
+### 13.4 Módulo y script
+
+`lib/red-fr.mjs`, funciones puras:
+
+```js
+/** Rutas de páginas por departamento, a partir de las rutas de cada sitemap. */
+export function paginasPorDepartamento({ rutas, departements, zfe }) → Map<code, { carburants?, radars?, controle?, stage?, carteGrise?, zfe: {href, nom}[] }>
+/** Objeto `enlaces` del fichero (clave = ruta sin barra final, sin dominio). */
+export function generarEnlacesFr({ rutas, departements, zfe }) → Record<string, {seccion, texto, href}[]>
+/** Slug de un nombre de departamento. */
+export function slugDepartement(nom) → string
+```
+
+`scripts/generar-red-fr.mjs`: lee `secciones.json`, los sitemaps (si falta el de una sección: aviso y sin enlaces hacia ni desde ella, salvo prix-carburants, que es obligatoria y da error) y las tablas, y escribe `config/red-enlaces-fr.json` (2 espacios, fin de línea `\n`). Imprime cuántas páginas reciben enlaces por sección. Script npm `red:fr`.
+
+`scripts/generar-departements-fr.mjs` (uso único, versionado para poder repetirlo): escribe `config/departements-fr.json` desde `../radars-fr/data/departements.json`.
+
+### 13.5 Contrato de las webs francesas (consumidoras)
+
+Cada web francesa (`prix-carburants-fr`, `radars-fr`, `controle-technique-fr`, `permis-points-fr`, `carte-grise-fr`, `zfe-fr`, `peages-fr`):
+
+- `lib/reseau.ts`: lee `process.env.ODODEX_RED_ENLACES` en la compilación (servidor, `fs`), con el mismo formato y las mismas reglas que `gasolineras/src/lib/red.ts`: devuelve null sin variable o sin fichero, y lanza `Error` en francés si el JSON no es válido o su `version` no es 1. Exporta `getLiensReseau(cle)` y `getSectionsReseau()` (todas menos la propia).
+- Bloque **« Autres outils pour ce département »** (`h2`) con la lista de enlaces de la clave de la página, en las páginas por departamento, en las páginas de ciudad de prix-carburants (`/departement/<S>/<ville>`: usan la clave de su departamento) y en las páginas de ciudad de ZFE. Sin enlaces, el bloque no se pinta. Enlaces `<a href>` normales (son de otra sección: sin `basePath` ni `<Link>`).
+- Pie: lista « Les autres outils Ododex » con `getSectionsReseau()` (nombre enlazado a la ruta y descripción), en lugar de cualquier lista escrita a mano. Sin red (desarrollo local), el pie no muestra esa lista.
+- Pruebas sin red: lectura con un fichero de ejemplo en un directorio temporal (variable ausente, fichero ausente, JSON inválido, versión distinta, clave con y sin barra final, sección propia excluida).
+
+### 13.6 Aceptación
+
+- `tests/red-fr.test.mjs`: `slugDepartement` (acentos, apóstrofo, Corse `2A`/`2B` por código), `paginasPorDepartamento` y `generarEnlacesFr` con sitemaps de ejemplo (orden fijo, sin autoenlace, solo destinos existentes, stage con cero o dos candidatos → sin enlace, ZFE solo en su departamento); `config/departements-fr.json` (101 entradas, códigos únicos, todos los slugs en el sitemap real de carburants si está compilado) y `config/zfe-fr-departements.json` (slugs en `zfe-cities.json`).
+- `construir.mjs` elige el fichero de red según el idioma de la ruta (prueba de la función que lo decide).
+- Ejecución real: `npm run red:fr` con los `dist*` actuales; informe de páginas enlazadas.
+- Pantalla: `/fr/radars/departement/69` enlaza a carburants del Rhône, contrôle technique 69, stages 69, carte grise Auvergne-Rhône-Alpes y ZFE de Lyon; el pie de `/fr/peages` lista las otras webs francesas.
