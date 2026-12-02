@@ -102,6 +102,7 @@ Documentación técnica y operativa completa del despliegue del ecosistema **Odo
 
 - Publicada el 2/12/2026. Calculadora del barème kilométrique fiscal (voiture, moto, cyclomoteur, eléctrico +20 %), tablas oficiales y 65 páginas (por potencia y por distancia).
 - Fuente: BOFiP BOI-BAREME-000001 (arrêté du 27 mars 2023), copiada en `data/sources/`; vigente para la déclaration 2026 (revenus 2025).
+- Repositorio: `github.com/jbermejo14/bareme-kilometrique-fr`; rama `main`.
 - Worker `ododex-bareme-kilometrique`. Mantenimiento cada primavera (nuevo barème): ver `ARCHITECTURE.md` §4 del proyecto.
 - Tailwind 4 en Windows: si se regenera `node_modules`, copiar `@tailwindcss/oxide-wasm32-wasi` desde otro proyecto (ver docs/04).
 

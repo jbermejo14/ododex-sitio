@@ -21,6 +21,7 @@ Estado a **18 de noviembre de 2026**.
 | [11-estrategia-monetizacion-adsense-y-trafico.md](11-estrategia-monetizacion-adsense-y-trafico.md) | Plan de monetización publicitaria (AdSense), optimización de RPM, captación de tráfico masivo y afiliación. |
 | [12-proyectos-francia.md](12-proyectos-francia.md) | Documentación técnica y fichas de los 7 servicios desplegados en Francia (/fr/). |
 | [13-auditoria-negocio-y-seo-2026-11-23.md](13-auditoria-negocio-y-seo-2026-11-23.md) | Auditoría de negocio y SEO de toda la red en producción, web a web, con expansión por países, nichos futuros y plan. |
+| [14-repositorios.md](14-repositorios.md) | Tabla única de repositorios: carpeta, remoto en GitHub y rama publicada de cada web. |
 
 Si tienes prisa, lee primero la sección **"Riesgos abiertos"** de [06-pendientes-y-mejoras.md](06-pendientes-y-mejoras.md) y después [04-operaciones.md](04-operaciones.md).
 

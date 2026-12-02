@@ -1,5 +1,7 @@
 # 3. Fichas de proyecto
 
+> Tabla única de repositorios, remotos y ramas: [14-repositorios.md](14-repositorios.md).
+
 Cada web es un repositorio git independiente dentro de `C:\Users\Usuario\Desktop\pruebas`. La rama indicada es la que está **publicada** en producción; ninguna se ha fusionado aún en `main`. Los números de pruebas son los de la última ejecución (18/11/2026).
 
 > Para el detalle técnico de cada una, lee su `ARCHITECTURE.md` y su `README.md`. Esta ficha resume lo que hace falta para operarla.
@@ -10,7 +12,7 @@ Cada web es un repositorio git independiente dentro de `C:\Users\Usuario\Desktop
 
 | | |
 |---|---|
-| Repositorio | Local, **sin remoto**. Rama `master`. |
+| Repositorio | `github.com/jbermejo14/ododex-sitio`; rama `master` |
 | Pruebas | `npm test` (node --test), 99 pruebas |
 | Función | Compilar todas las webs, ensamblar la raíz y desplegar los Workers |
 
@@ -127,7 +129,7 @@ Ver [02-arquitectura.md](02-arquitectura.md).
 | | |
 |---|---|
 | URL | https://ododex.com/fr/radars (sin publicar) |
-| Repositorio | Solo local (`radars-fr`, sin remoto) |
+| Repositorio | `github.com/jbermejo14/radars-fr`; rama `main` |
 | Worker | `ododex-radars` |
 | Ficheros | ~148 con el extracto |
 | Datos | `public/datos/radars.json`, generado con `npm run import:radars` desde el CSV de radares automáticos del ministerio del Interior (data.gouv.fr). **Ahora mismo, extracto de 13 departamentos de la versión de 2018** |
@@ -150,8 +152,8 @@ Ver [02-arquitectura.md](02-arquitectura.md).
 
 | | |
 |---|---|
-| URL | https://ododex.com/es/zaragoza-bus (publicada el 19/11/2026) |
-| Repositorio | Solo local (`zarabus`, sin remoto) |
+| URL | https://ododex.com/es/zaragoza-bus (retirada el 26/11/2026; responde 410) |
+| Repositorio | `github.com/jbermejo14/zaragoza-bus`; rama `master` |
 | Worker | `ododex-zaragoza-bus` (con código: `workers/zaragoza-bus.mjs`) |
 | Ficheros | ~40 |
 | Datos | Instantánea de los postes de Zaragoza del 19/11/2026 (`data/stops-snapshot.json`) y recorridos oficiales de 2013 |
@@ -176,7 +178,7 @@ Ver [02-arquitectura.md](02-arquitectura.md).
 | | |
 |---|---|
 | URL | https://ododex.com/es/gasolineras |
-| Repositorio | GitHub; rama `feature/seo-programatico-nextjs`, **sin rama remota (nunca subida)** |
+| Repositorio | `github.com/jbermejo14/gasolineras`; rama `feature/seo-programatico-nextjs` |
 | Worker | `ododex-gasolineras` |
 | Ficheros | ~16 296 (~1 GB) |
 | Pruebas | 174 |
@@ -344,7 +346,7 @@ Ver [02-arquitectura.md](02-arquitectura.md).
 
 | | |
 |---|---|
-| URL | https://ododex.com/es/tranvia-zaragoza |
+| URL | https://ododex.com/es/tranvia-zaragoza (retirada el 26/11/2026; responde 410) |
 | Repositorio | local `zaratram-live` (rama `master`); sin remoto en GitHub todavía |
 | Worker | `ododex-tranvia-zaragoza` (con código: proxy `/api/tram/{andén}` → DNDzgz) |
 | Ficheros | ~40 |
@@ -392,6 +394,7 @@ Ver [02-arquitectura.md](02-arquitectura.md).
 
 ## es-autoescuelas — `/es/autoescuelas`
 
+- Repositorio: `github.com/jbermejo14/jbermejo14-es-autoescuelas`; rama `main`.
 - Publicada el 2/12/2026. Porcentaje de aprobados por autoescuela, provincia y centro de examen con los microdatos mensuales de la DGT (últimos 12 meses publicados).
 - Worker `ododex-autoescuelas`; páginas `autoescuela/*` solo HTML (`paginasSoloHtml`) para no superar 20 000 ficheros.
 - Actualización mensual: en el proyecto, `npm run build-data` y `npm run build-index`; después `node scripts/construir.mjs --solo /es/autoescuelas` y `node scripts/desplegar.mjs --solo /es/autoescuelas`.
