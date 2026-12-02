@@ -135,6 +135,13 @@
     "publicada": true
   },
   {
+    "ruta": "/fr/bareme-kilometrique",
+    "proyecto": "../bareme-kilometrique-fr",
+    "nombre": "Barème kilométrique",
+    "descripcion": "Calculez vos frais kilométriques pour la déclaration de revenus selon la puissance fiscale et la distance parcourue.",
+    "worker": "ododex-bareme-kilometrique"
+  },
+  {
     "ruta": "/fr/radars",
     "proyecto": "../radars-fr",
     "nombre": "Radars & amendes",

@@ -98,6 +98,13 @@ Documentación técnica y operativa completa del despliegue del ecosistema **Odo
 
 ---
 
+### 8. bareme-kilometrique-fr — `/fr/bareme-kilometrique`
+
+- Publicada el 2/12/2026. Calculadora del barème kilométrique fiscal (voiture, moto, cyclomoteur, eléctrico +20 %), tablas oficiales y 65 páginas (por potencia y por distancia).
+- Fuente: BOFiP BOI-BAREME-000001 (arrêté du 27 mars 2023), copiada en `data/sources/`; vigente para la déclaration 2026 (revenus 2025).
+- Worker `ododex-bareme-kilometrique`. Mantenimiento cada primavera (nuevo barème): ver `ARCHITECTURE.md` §4 del proyecto.
+- Tailwind 4 en Windows: si se regenera `node_modules`, copiar `@tailwindcss/oxide-wasm32-wasi` desde otro proyecto (ver docs/04).
+
 ## 🛠️ Procedimiento de Despliegue en Cloudflare
 
 Cada servicio dispone de su propio archivo de configuración `wrangler.<servicio>.jsonc` en el repositorio raíz `ododex-sitio`. Se compila y despliega **siempre** desde `ododex-sitio`:

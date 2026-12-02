@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generado": "2026-12-02T11:55:22.845Z",
+  "generado": "2026-12-02T13:29:03.989Z",
   "secciones": [
     {
       "ruta": "/fr/prix-carburants",
@@ -16,6 +16,11 @@
       "ruta": "/fr/carte-grise",
       "nombre": "Carte grise",
       "descripcion": "Simulez le coût officiel de votre carte grise selon votre région, la puissance fiscale et l'âge de votre véhicule."
+    },
+    {
+      "ruta": "/fr/bareme-kilometrique",
+      "nombre": "Barème kilométrique",
+      "descripcion": "Calculez vos frais kilométriques pour la déclaration de revenus selon la puissance fiscale et la distance parcourue."
     },
     {
       "ruta": "/fr/radars",
