@@ -1,0 +1,709 @@
+[
+  {
+    "code": "01",
+    "nom": "Ain",
+    "slug": "ain",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "02",
+    "nom": "Aisne",
+    "slug": "aisne",
+    "regionSlug": "hauts-de-france",
+    "regionNom": "Hauts-de-France"
+  },
+  {
+    "code": "03",
+    "nom": "Allier",
+    "slug": "allier",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "04",
+    "nom": "Alpes-de-Haute-Provence",
+    "slug": "alpes-de-haute-provence",
+    "regionSlug": "provence-alpes-cote-d-azur",
+    "regionNom": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+    "code": "05",
+    "nom": "Hautes-Alpes",
+    "slug": "hautes-alpes",
+    "regionSlug": "provence-alpes-cote-d-azur",
+    "regionNom": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+    "code": "06",
+    "nom": "Alpes-Maritimes",
+    "slug": "alpes-maritimes",
+    "regionSlug": "provence-alpes-cote-d-azur",
+    "regionNom": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+    "code": "07",
+    "nom": "Ardèche",
+    "slug": "ardeche",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "08",
+    "nom": "Ardennes",
+    "slug": "ardennes",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "09",
+    "nom": "Ariège",
+    "slug": "ariege",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "10",
+    "nom": "Aube",
+    "slug": "aube",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "11",
+    "nom": "Aude",
+    "slug": "aude",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "12",
+    "nom": "Aveyron",
+    "slug": "aveyron",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "13",
+    "nom": "Bouches-du-Rhône",
+    "slug": "bouches-du-rhone",
+    "regionSlug": "provence-alpes-cote-d-azur",
+    "regionNom": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+    "code": "14",
+    "nom": "Calvados",
+    "slug": "calvados",
+    "regionSlug": "normandie",
+    "regionNom": "Normandie"
+  },
+  {
+    "code": "15",
+    "nom": "Cantal",
+    "slug": "cantal",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "16",
+    "nom": "Charente",
+    "slug": "charente",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "17",
+    "nom": "Charente-Maritime",
+    "slug": "charente-maritime",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "18",
+    "nom": "Cher",
+    "slug": "cher",
+    "regionSlug": "centre-val-de-loire",
+    "regionNom": "Centre-Val de Loire"
+  },
+  {
+    "code": "19",
+    "nom": "Corrèze",
+    "slug": "correze",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "2A",
+    "nom": "Corse-du-Sud",
+    "slug": "corse-du-sud",
+    "regionSlug": "corse",
+    "regionNom": "Corse"
+  },
+  {
+    "code": "2B",
+    "nom": "Haute-Corse",
+    "slug": "haute-corse",
+    "regionSlug": "corse",
+    "regionNom": "Corse"
+  },
+  {
+    "code": "21",
+    "nom": "Côte-d'Or",
+    "slug": "cote-d-or",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "22",
+    "nom": "Côtes-d'Armor",
+    "slug": "cotes-d-armor",
+    "regionSlug": "bretagne",
+    "regionNom": "Bretagne"
+  },
+  {
+    "code": "23",
+    "nom": "Creuse",
+    "slug": "creuse",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "24",
+    "nom": "Dordogne",
+    "slug": "dordogne",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "25",
+    "nom": "Doubs",
+    "slug": "doubs",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "26",
+    "nom": "Drôme",
+    "slug": "drome",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "27",
+    "nom": "Eure",
+    "slug": "eure",
+    "regionSlug": "normandie",
+    "regionNom": "Normandie"
+  },
+  {
+    "code": "28",
+    "nom": "Eure-et-Loir",
+    "slug": "eure-et-loir",
+    "regionSlug": "centre-val-de-loire",
+    "regionNom": "Centre-Val de Loire"
+  },
+  {
+    "code": "29",
+    "nom": "Finistère",
+    "slug": "finistere",
+    "regionSlug": "bretagne",
+    "regionNom": "Bretagne"
+  },
+  {
+    "code": "30",
+    "nom": "Gard",
+    "slug": "gard",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "31",
+    "nom": "Haute-Garonne",
+    "slug": "haute-garonne",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "32",
+    "nom": "Gers",
+    "slug": "gers",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "33",
+    "nom": "Gironde",
+    "slug": "gironde",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "34",
+    "nom": "Hérault",
+    "slug": "herault",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "35",
+    "nom": "Ille-et-Vilaine",
+    "slug": "ille-et-vilaine",
+    "regionSlug": "bretagne",
+    "regionNom": "Bretagne"
+  },
+  {
+    "code": "36",
+    "nom": "Indre",
+    "slug": "indre",
+    "regionSlug": "centre-val-de-loire",
+    "regionNom": "Centre-Val de Loire"
+  },
+  {
+    "code": "37",
+    "nom": "Indre-et-Loire",
+    "slug": "indre-et-loire",
+    "regionSlug": "centre-val-de-loire",
+    "regionNom": "Centre-Val de Loire"
+  },
+  {
+    "code": "38",
+    "nom": "Isère",
+    "slug": "isere",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "39",
+    "nom": "Jura",
+    "slug": "jura",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "40",
+    "nom": "Landes",
+    "slug": "landes",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "41",
+    "nom": "Loir-et-Cher",
+    "slug": "loir-et-cher",
+    "regionSlug": "centre-val-de-loire",
+    "regionNom": "Centre-Val de Loire"
+  },
+  {
+    "code": "42",
+    "nom": "Loire",
+    "slug": "loire",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "43",
+    "nom": "Haute-Loire",
+    "slug": "haute-loire",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "44",
+    "nom": "Loire-Atlantique",
+    "slug": "loire-atlantique",
+    "regionSlug": "pays-de-la-loire",
+    "regionNom": "Pays de la Loire"
+  },
+  {
+    "code": "45",
+    "nom": "Loiret",
+    "slug": "loiret",
+    "regionSlug": "centre-val-de-loire",
+    "regionNom": "Centre-Val de Loire"
+  },
+  {
+    "code": "46",
+    "nom": "Lot",
+    "slug": "lot",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "47",
+    "nom": "Lot-et-Garonne",
+    "slug": "lot-et-garonne",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "48",
+    "nom": "Lozère",
+    "slug": "lozere",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "49",
+    "nom": "Maine-et-Loire",
+    "slug": "maine-et-loire",
+    "regionSlug": "pays-de-la-loire",
+    "regionNom": "Pays de la Loire"
+  },
+  {
+    "code": "50",
+    "nom": "Manche",
+    "slug": "manche",
+    "regionSlug": "normandie",
+    "regionNom": "Normandie"
+  },
+  {
+    "code": "51",
+    "nom": "Marne",
+    "slug": "marne",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "52",
+    "nom": "Haute-Marne",
+    "slug": "haute-marne",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "53",
+    "nom": "Mayenne",
+    "slug": "mayenne",
+    "regionSlug": "pays-de-la-loire",
+    "regionNom": "Pays de la Loire"
+  },
+  {
+    "code": "54",
+    "nom": "Meurthe-et-Moselle",
+    "slug": "meurthe-et-moselle",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "55",
+    "nom": "Meuse",
+    "slug": "meuse",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "56",
+    "nom": "Morbihan",
+    "slug": "morbihan",
+    "regionSlug": "bretagne",
+    "regionNom": "Bretagne"
+  },
+  {
+    "code": "57",
+    "nom": "Moselle",
+    "slug": "moselle",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "58",
+    "nom": "Nièvre",
+    "slug": "nievre",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "59",
+    "nom": "Nord",
+    "slug": "nord",
+    "regionSlug": "hauts-de-france",
+    "regionNom": "Hauts-de-France"
+  },
+  {
+    "code": "60",
+    "nom": "Oise",
+    "slug": "oise",
+    "regionSlug": "hauts-de-france",
+    "regionNom": "Hauts-de-France"
+  },
+  {
+    "code": "61",
+    "nom": "Orne",
+    "slug": "orne",
+    "regionSlug": "normandie",
+    "regionNom": "Normandie"
+  },
+  {
+    "code": "62",
+    "nom": "Pas-de-Calais",
+    "slug": "pas-de-calais",
+    "regionSlug": "hauts-de-france",
+    "regionNom": "Hauts-de-France"
+  },
+  {
+    "code": "63",
+    "nom": "Puy-de-Dôme",
+    "slug": "puy-de-dome",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "64",
+    "nom": "Pyrénées-Atlantiques",
+    "slug": "pyrenees-atlantiques",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "65",
+    "nom": "Hautes-Pyrénées",
+    "slug": "hautes-pyrenees",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "66",
+    "nom": "Pyrénées-Orientales",
+    "slug": "pyrenees-orientales",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "67",
+    "nom": "Bas-Rhin",
+    "slug": "bas-rhin",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "68",
+    "nom": "Haut-Rhin",
+    "slug": "haut-rhin",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "69",
+    "nom": "Rhône / Métropole de Lyon",
+    "slug": "rhone",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "70",
+    "nom": "Haute-Saône",
+    "slug": "haute-saone",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "71",
+    "nom": "Saône-et-Loire",
+    "slug": "saone-et-loire",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "72",
+    "nom": "Sarthe",
+    "slug": "sarthe",
+    "regionSlug": "pays-de-la-loire",
+    "regionNom": "Pays de la Loire"
+  },
+  {
+    "code": "73",
+    "nom": "Savoie",
+    "slug": "savoie",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "74",
+    "nom": "Haute-Savoie",
+    "slug": "haute-savoie",
+    "regionSlug": "auvergne-rhone-alpes",
+    "regionNom": "Auvergne-Rhône-Alpes"
+  },
+  {
+    "code": "75",
+    "nom": "Paris",
+    "slug": "paris",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "76",
+    "nom": "Seine-Maritime",
+    "slug": "seine-maritime",
+    "regionSlug": "normandie",
+    "regionNom": "Normandie"
+  },
+  {
+    "code": "77",
+    "nom": "Seine-et-Marne",
+    "slug": "seine-et-marne",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "78",
+    "nom": "Yvelines",
+    "slug": "yvelines",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "79",
+    "nom": "Deux-Sèvres",
+    "slug": "deux-sevres",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "80",
+    "nom": "Somme",
+    "slug": "somme",
+    "regionSlug": "hauts-de-france",
+    "regionNom": "Hauts-de-France"
+  },
+  {
+    "code": "81",
+    "nom": "Tarn",
+    "slug": "tarn",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "82",
+    "nom": "Tarn-et-Garonne",
+    "slug": "tarn-et-garonne",
+    "regionSlug": "occitanie",
+    "regionNom": "Occitanie"
+  },
+  {
+    "code": "83",
+    "nom": "Var",
+    "slug": "var",
+    "regionSlug": "provence-alpes-cote-d-azur",
+    "regionNom": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+    "code": "84",
+    "nom": "Vaucluse",
+    "slug": "vaucluse",
+    "regionSlug": "provence-alpes-cote-d-azur",
+    "regionNom": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+    "code": "85",
+    "nom": "Vendée",
+    "slug": "vendee",
+    "regionSlug": "pays-de-la-loire",
+    "regionNom": "Pays de la Loire"
+  },
+  {
+    "code": "86",
+    "nom": "Vienne",
+    "slug": "vienne",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "87",
+    "nom": "Haute-Vienne",
+    "slug": "haute-vienne",
+    "regionSlug": "nouvelle-aquitaine",
+    "regionNom": "Nouvelle-Aquitaine"
+  },
+  {
+    "code": "88",
+    "nom": "Vosges",
+    "slug": "vosges",
+    "regionSlug": "grand-est",
+    "regionNom": "Grand Est"
+  },
+  {
+    "code": "89",
+    "nom": "Yonne",
+    "slug": "yonne",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "90",
+    "nom": "Territoire de Belfort",
+    "slug": "territoire-de-belfort",
+    "regionSlug": "bourgogne-franche-comte",
+    "regionNom": "Bourgogne-Franche-Comté"
+  },
+  {
+    "code": "91",
+    "nom": "Essonne",
+    "slug": "essonne",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "92",
+    "nom": "Hauts-de-Seine",
+    "slug": "hauts-de-seine",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "93",
+    "nom": "Seine-Saint-Denis",
+    "slug": "seine-saint-denis",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "94",
+    "nom": "Val-de-Marne",
+    "slug": "val-de-marne",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "95",
+    "nom": "Val-d'Oise",
+    "slug": "val-d-oise",
+    "regionSlug": "ile-de-france",
+    "regionNom": "Île-de-France"
+  },
+  {
+    "code": "971",
+    "nom": "Guadeloupe",
+    "slug": "guadeloupe",
+    "regionSlug": "guadeloupe",
+    "regionNom": "Guadeloupe"
+  },
+  {
+    "code": "972",
+    "nom": "Martinique",
+    "slug": "martinique",
+    "regionSlug": "martinique",
+    "regionNom": "Martinique"
+  },
+  {
+    "code": "973",
+    "nom": "Guyane",
+    "slug": "guyane",
+    "regionSlug": "guyane",
+    "regionNom": "Guyane"
+  },
+  {
+    "code": "974",
+    "nom": "La Réunion",
+    "slug": "la-reunion",
+    "regionSlug": "la-reunion",
+    "regionNom": "La Réunion"
+  },
+  {
+    "code": "976",
+    "nom": "Mayotte",
+    "slug": "mayotte",
+    "regionSlug": "mayotte",
+    "regionNom": "Mayotte"
+  }
+]

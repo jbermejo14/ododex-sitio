@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "grand-paris",
+    "code": "75",
+    "nom": "ZFE-m du Grand Paris"
+  },
+  {
+    "slug": "lyon",
+    "code": "69",
+    "nom": "ZFE de la Métropole de Lyon"
+  },
+  {
+    "slug": "marseille",
+    "code": "13",
+    "nom": "ZFE d'Aix-Marseille-Provence"
+  },
+  {
+    "slug": "toulouse",
+    "code": "31",
+    "nom": "ZFE de Toulouse Métropole"
+  },
+  {
+    "slug": "bordeaux",
+    "code": "33",
+    "nom": "ZFE de Bordeaux Métropole"
+  },
+  {
+    "slug": "strasbourg",
+    "code": "67",
+    "nom": "ZFE de l'Eurométropole de Strasbourg"
+  },
+  {
+    "slug": "grenoble",
+    "code": "38",
+    "nom": "ZFE de Grenoble-Alpes Métropole"
+  },
+  {
+    "slug": "montpellier",
+    "code": "34",
+    "nom": "ZFE de Montpellier Méditerranée Métropole"
+  },
+  {
+    "slug": "rouen",
+    "code": "76",
+    "nom": "ZFE de Rouen Normandie"
+  },
+  {
+    "slug": "reims",
+    "code": "51",
+    "nom": "ZFE du Grand Reims"
+  }
+]
