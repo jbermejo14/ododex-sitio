@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generado": "2026-11-26T09:51:57.305Z",
+  "generado": "2026-12-02T16:50:14.555Z",
   "secciones": [
     {
       "ruta": "/es/multas",
@@ -36,6 +36,11 @@
       "ruta": "/es/puntos-recarga",
       "nombre": "Puntos de recarga",
       "descripcion": "Mapa de los puntos de recarga para coches eléctricos de España, por provincia, municipio y operador."
+    },
+    {
+      "ruta": "/es/autoescuelas",
+      "nombre": "Aprobados por autoescuela",
+      "descripcion": "Porcentaje de aprobados de cada autoescuela en los exámenes de la DGT, por provincia y centro de examen."
     },
     {
       "ruta": "/es/llamadas-revision",
@@ -6317,6 +6322,30 @@
         "href": "/es/itv/centros/alicante"
       }
     ],
+    "/es/gasolineras/provincia/alicante/jijona-xixona": [
+      {
+        "seccion": "/es/puntos-recarga",
+        "texto": "Puntos de recarga en Xixona Jijona",
+        "href": "/es/puntos-recarga/provincia/alicante-alacant/xixona-jijona"
+      },
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Alicante",
+        "href": "/es/itv/centros/alicante"
+      }
+    ],
+    "/es/puntos-recarga/provincia/alicante-alacant/xixona-jijona": [
+      {
+        "seccion": "/es/gasolineras",
+        "texto": "Gasolineras en Jijona Xixona",
+        "href": "/es/gasolineras/provincia/alicante/jijona-xixona"
+      },
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Alicante",
+        "href": "/es/itv/centros/alicante"
+      }
+    ],
     "/es/gasolineras/provincia/alicante/monforte-del-cid": [
       {
         "seccion": "/es/puntos-recarga",
@@ -10087,6 +10116,13 @@
         "href": "/es/itv/centros/badajoz"
       }
     ],
+    "/es/gasolineras/provincia/badajoz/feria": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Badajoz",
+        "href": "/es/itv/centros/badajoz"
+      }
+    ],
     "/es/gasolineras/provincia/badajoz/fregenal-de-la-sierra": [
       {
         "seccion": "/es/itv",
@@ -10505,6 +10541,13 @@
       }
     ],
     "/es/gasolineras/provincia/badajoz/orellana-la-vieja": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Badajoz",
+        "href": "/es/itv/centros/badajoz"
+      }
+    ],
+    "/es/gasolineras/provincia/badajoz/parra-la": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Badajoz",
@@ -10941,13 +10984,6 @@
         "texto": "Gasolineras en Zafra",
         "href": "/es/gasolineras/provincia/badajoz/zafra"
       },
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Badajoz",
-        "href": "/es/itv/centros/badajoz"
-      }
-    ],
-    "/es/gasolineras/provincia/badajoz/zahinos": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Badajoz",
@@ -17404,6 +17440,13 @@
         "href": "/es/itv/centros/burgos"
       }
     ],
+    "/es/gasolineras/provincia/burgos/olmedillo-de-roa": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Burgos",
+        "href": "/es/itv/centros/burgos"
+      }
+    ],
     "/es/gasolineras/provincia/burgos/ona": [
       {
         "seccion": "/es/puntos-recarga",
@@ -18821,13 +18864,6 @@
         "texto": "Gasolineras en Torrecillas de la Tiesa",
         "href": "/es/gasolineras/provincia/caceres/torrecillas-de-la-tiesa"
       },
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Cáceres",
-        "href": "/es/itv/centros/caceres"
-      }
-    ],
-    "/es/gasolineras/provincia/caceres/torrejon-el-rubio": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Cáceres",
@@ -22442,6 +22478,13 @@
         "href": "/es/itv/centros/ciudad-real"
       }
     ],
+    "/es/gasolineras/provincia/ciudad-real/terrinches": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Ciudad Real",
+        "href": "/es/itv/centros/ciudad-real"
+      }
+    ],
     "/es/gasolineras/provincia/ciudad-real/tomelloso": [
       {
         "seccion": "/es/puntos-recarga",
@@ -25383,6 +25426,13 @@
       }
     ],
     "/es/gasolineras/provincia/cuenca/villanueva-de-la-jara": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Cuenca",
+        "href": "/es/itv/centros/cuenca"
+      }
+    ],
+    "/es/gasolineras/provincia/cuenca/villar-de-domingo-garcia": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Cuenca",
@@ -29734,13 +29784,6 @@
         "href": "/es/itv/centros/guadalajara"
       }
     ],
-    "/es/gasolineras/provincia/guadalajara/vinuelas": [
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Guadalajara",
-        "href": "/es/itv/centros/guadalajara"
-      }
-    ],
     "/es/gasolineras/provincia/guadalajara/yebra": [
       {
         "seccion": "/es/itv",
@@ -31030,13 +31073,6 @@
       }
     ],
     "/es/gasolineras/provincia/huesca/estadilla": [
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Huesca",
-        "href": "/es/itv/centros/huesca"
-      }
-    ],
-    "/es/gasolineras/provincia/huesca/estopinan-del-castillo": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Huesca",
@@ -34213,6 +34249,13 @@
         "href": "/es/itv/centros/lleida"
       }
     ],
+    "/es/gasolineras/provincia/lleida/coll-de-nargo": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Lleida",
+        "href": "/es/itv/centros/lleida"
+      }
+    ],
     "/es/gasolineras/provincia/lleida/corbins": [
       {
         "seccion": "/es/itv",
@@ -34506,6 +34549,13 @@
         "texto": "Zona de bajas emisiones de Lleida",
         "href": "/es/zbe/lleida"
       },
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Lleida",
+        "href": "/es/itv/centros/lleida"
+      }
+    ],
+    "/es/gasolineras/provincia/lleida/lles-de-cerdanya": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Lleida",
@@ -38314,13 +38364,6 @@
         "href": "/es/itv/centros/malaga"
       }
     ],
-    "/es/gasolineras/provincia/malaga/benamargosa": [
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Málaga",
-        "href": "/es/itv/centros/malaga"
-      }
-    ],
     "/es/gasolineras/provincia/malaga/benamocarra": [
       {
         "seccion": "/es/itv",
@@ -38806,6 +38849,13 @@
       }
     ],
     "/es/gasolineras/provincia/malaga/ojen": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Málaga",
+        "href": "/es/itv/centros/malaga"
+      }
+    ],
+    "/es/gasolineras/provincia/malaga/parauta": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Málaga",
@@ -41751,13 +41801,6 @@
       }
     ],
     "/es/gasolineras/provincia/ourense/cartelle": [
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Ourense",
-        "href": "/es/itv/centros/ourense"
-      }
-    ],
-    "/es/gasolineras/provincia/ourense/castrelo-de-mino": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Ourense",
@@ -45351,13 +45394,6 @@
         "href": "/es/itv/centros/salamanca"
       }
     ],
-    "/es/gasolineras/provincia/salamanca/galindo-y-perahuy": [
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Salamanca",
-        "href": "/es/itv/centros/salamanca"
-      }
-    ],
     "/es/gasolineras/provincia/salamanca/guijuelo": [
       {
         "seccion": "/es/itv",
@@ -45645,6 +45681,13 @@
       }
     ],
     "/es/gasolineras/provincia/salamanca/vecinos": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Salamanca",
+        "href": "/es/itv/centros/salamanca"
+      }
+    ],
+    "/es/gasolineras/provincia/salamanca/villaflores": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Salamanca",
@@ -50602,13 +50645,6 @@
         "href": "/es/itv/centros/teruel"
       }
     ],
-    "/es/gasolineras/provincia/teruel/cedrillas": [
-      {
-        "seccion": "/es/itv",
-        "texto": "Centros ITV en Teruel",
-        "href": "/es/itv/centros/teruel"
-      }
-    ],
     "/es/gasolineras/provincia/teruel/cella": [
       {
         "seccion": "/es/itv",
@@ -50776,6 +50812,13 @@
       }
     ],
     "/es/gasolineras/provincia/teruel/perales-del-alfambra": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Teruel",
+        "href": "/es/itv/centros/teruel"
+      }
+    ],
+    "/es/gasolineras/provincia/teruel/portellada-la": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Teruel",
@@ -52781,6 +52824,13 @@
       }
     ],
     "/es/gasolineras/provincia/valencia-valencia/anna": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Valencia",
+        "href": "/es/itv/centros/valencia"
+      }
+    ],
+    "/es/gasolineras/provincia/valencia-valencia/atzeneta-d-albaida": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Valencia",
@@ -57346,6 +57396,13 @@
       }
     ],
     "/es/gasolineras/provincia/zaragoza/san-mateo-de-gallego": [
+      {
+        "seccion": "/es/itv",
+        "texto": "Centros ITV en Zaragoza",
+        "href": "/es/itv/centros/zaragoza"
+      }
+    ],
+    "/es/gasolineras/provincia/zaragoza/sastago": [
       {
         "seccion": "/es/itv",
         "texto": "Centros ITV en Zaragoza",

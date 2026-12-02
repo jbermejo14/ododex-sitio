@@ -388,3 +388,11 @@ Ver [02-arquitectura.md](02-arquitectura.md).
 - **Bloqueo:** necesita una clave de la API DVLA VES y un **servidor** para no exponerla. Eso choca con el modelo estático y gratuito.
 - **Alternativa:** sin matrícula, un selector de combustible y año como en ZBE.
 - **Idioma:** la interfaz está en inglés.
+
+
+## es-autoescuelas — `/es/autoescuelas`
+
+- Publicada el 2/12/2026. Porcentaje de aprobados por autoescuela, provincia y centro de examen con los microdatos mensuales de la DGT (últimos 12 meses publicados).
+- Worker `ododex-autoescuelas`; páginas `autoescuela/*` solo HTML (`paginasSoloHtml`) para no superar 20 000 ficheros.
+- Actualización mensual: en el proyecto, `npm run build-data` y `npm run build-index`; después `node scripts/construir.mjs --solo /es/autoescuelas` y `node scripts/desplegar.mjs --solo /es/autoescuelas`.
+- El pie de las demás webs españolas la incluye desde `config/red-enlaces.json` (2/12/2026); aparecerá en cada web al recompilarla.

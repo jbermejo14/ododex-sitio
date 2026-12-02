@@ -75,6 +75,16 @@
     }
   },
   {
+    "ruta": "/es/autoescuelas",
+    "proyecto": "../es-autoescuelas",
+    "nombre": "Aprobados por autoescuela",
+    "descripcion": "Porcentaje de aprobados de cada autoescuela en los exámenes de la DGT, por provincia y centro de examen.",
+    "worker": "ododex-autoescuelas",
+    "paginasSoloHtml": [
+      "autoescuela/*"
+    ]
+  },
+  {
     "ruta": "/es/llamadas-revision",
     "proyecto": "../recalls-web",
     "nombre": "Llamadas a revisión",
