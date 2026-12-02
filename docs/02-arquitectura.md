@@ -82,6 +82,13 @@ Next.js incrusta en cada página un payload RSC (`self.__next_f.push(...)`) con 
 
 Detalle en `ARCHITECTURE.md` §12.
 
+## Índice de sitemaps y secciones retiradas
+
+- `dist/sitemap.xml` (índice de sitemaps) lo genera el ensamblado del Worker principal con `textoSitemapIndex`: una entrada por sección con `publicada !== false`, igual que `robots.txt`. Sustituye al `raiz/sitemap.xml` estático, que se quedó desfasado y seguía anunciando las secciones de Zaragoza.
+- Las secciones retiradas (`/es/zaragoza-bus` y `/es/tranvia-zaragoza`, quitadas el 26/11/2026 por motivos legales) responden **410** con `X-Robots-Tag: noindex`. Lo hace `workers/retiradas.mjs`, el único código del Worker principal, que solo se ejecuta en las rutas de `run_worker_first` de `wrangler.jsonc`. El resto del sitio sigue siendo estático.
+- Para retirar otra sección: `publicada: false` en `secciones.json`, borrar su route en Cloudflare, añadir sus dos patrones (`/ruta` y `/ruta/*`) a `run_worker_first` y a la prueba `tests/retiradas-worker.test.mjs`, y redesplegar el Worker principal.
+- Para volver a publicar una de Zaragoza hay que quitar sus patrones de `run_worker_first`; si no, el Worker principal seguiría respondiendo 410 cuando la route de su Worker no exista.
+
 ## Proyecto `ododex-sitio` (el ensamblador)
 
 Es el único sitio desde el que se compila y publica. Estructura:

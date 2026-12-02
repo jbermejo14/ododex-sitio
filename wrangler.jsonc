@@ -13,8 +13,14 @@
   "observability": {
     "enabled": true
   },
+  // Código solo para las secciones retiradas (410); sin empaquetar porque esbuild está bloqueado.
+  "main": "workers/retiradas.mjs",
+  "no_bundle": true,
   "assets": {
     "directory": "dist",
+    "binding": "ASSETS",
+    // Secciones retiradas de ododex.com: responden 410. El resto no ejecuta código.
+    "run_worker_first": ["/es/zaragoza-bus", "/es/zaragoza-bus/*", "/es/tranvia-zaragoza", "/es/tranvia-zaragoza/*"],
     // /ruta sirve ruta.html o ruta/index.html, como en Pages.
     "html_handling": "auto-trailing-slash",
     // Sirve la 404.html más cercana (la de la sección o la de la raíz) con estado 404.

@@ -7,6 +7,7 @@ import {
   leerSecciones,
   normalizarOrigen,
   textoRobots,
+  textoSitemapIndex,
   textoAdsTxt,
   textoHeaders,
   generarPortada,
@@ -110,6 +111,17 @@ test("textoRobots devuelve el contenido exacto", () => {
     "User-agent: *\nAllow: /\n\n" +
       "Sitemap: https://ododex.com/es/multas/sitemap.xml\n" +
       "Sitemap: https://ododex.com/es/impuestos/sitemap.xml\n",
+  );
+});
+
+test("textoSitemapIndex devuelve el contenido exacto", () => {
+  assert.equal(
+    textoSitemapIndex(ORIGEN, SECCIONES),
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      "  <sitemap>\n    <loc>https://ododex.com/es/multas/sitemap.xml</loc>\n  </sitemap>\n" +
+      "  <sitemap>\n    <loc>https://ododex.com/es/impuestos/sitemap.xml</loc>\n  </sitemap>\n" +
+      "</sitemapindex>\n",
   );
 });
 
@@ -272,13 +284,13 @@ describe("ensamblar", () => {
     const resumen = ensamblar({ ...opciones, clienteAdsense: CLIENTE_PRUEBA });
     const { dist } = opciones;
     assert.deepEqual(resumen, {
-      workers: [{ worker: undefined, dir: dist, ficheros: 13 }],
+      workers: [{ worker: undefined, dir: dist, ficheros: 14 }],
       secciones: 2,
       adsTxt: true,
     });
     assert.ok(!fs.existsSync(path.join(dist, "viejo.txt")));
     for (const relativa of [
-      "index.html", "404.html", "estilos.css", "robots.txt", "_headers", "ads.txt",
+      "index.html", "404.html", "estilos.css", "robots.txt", "sitemap.xml", "_headers", "ads.txt",
       "es/multas.html", "es/multas/index.html", "es/multas/404.html",
       "es/impuestos.html", "es/impuestos/index.html", "es/impuestos/404.html",
     ]) {
@@ -780,6 +792,20 @@ describe("portadas por idioma y secciones sin publicar", () => {
     const robots = textoRobots(ORIGEN, TODAS);
     assert.ok(robots.includes("/fr/prix/sitemap.xml"));
     assert.ok(!robots.includes("/fr/zfe"));
+  });
+
+  test("textoSitemapIndex omite las secciones con publicada false", () => {
+    const indice = textoSitemapIndex(ORIGEN, TODAS);
+    assert.ok(indice.includes("/fr/prix/sitemap.xml"));
+    assert.ok(!indice.includes("/fr/zfe"));
+  });
+
+  test("ensamblar genera sitemap.xml y sustituye el que haya en raiz/", () => {
+    const opciones = prepararFrancia();
+    escribir(path.join(opciones.dirRaiz, "sitemap.xml"), "<loc>https://ododex.com/fr/zfe/sitemap.xml</loc>");
+    ensamblar(opciones);
+    const indice = fs.readFileSync(path.join(opciones.dist, "sitemap.xml"), "utf8");
+    assert.equal(indice, textoSitemapIndex(ORIGEN, TODAS));
   });
 
   test("leerSecciones acepta anuncios booleano y rechaza otros valores", () => {

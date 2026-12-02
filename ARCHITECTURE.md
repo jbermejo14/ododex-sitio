@@ -525,7 +525,13 @@ export function generarPortada(plantilla, secciones, origen, idioma = "es");
 
 /** robots.txt: un Sitemap por sección con publicada !== false (las demás reglas, igual). */
 export function textoRobots(origen, secciones);
+
+/** sitemap.xml (índice de sitemaps): una entrada <sitemap><loc> por sección con publicada !== false,
+ *  en el orden del config, sin lastmod. El Worker principal lo escribe en dist/ al ensamblar. */
+export function textoSitemapIndex(origen, secciones);
 ```
+
+- Secciones retiradas (2/12/2026): `workers/retiradas.mjs` es el código del Worker principal y solo se ejecuta en las rutas de `assets.run_worker_first` de `wrangler.jsonc`. Responde la 404 del sitio con estado 410 y `X-Robots-Tag: noindex`. Aceptación: `tests/retiradas-worker.test.mjs` (estado, cuerpo, cabeceras y rutas de `wrangler.jsonc`) y `curl -sI https://ododex.com/es/zaragoza-bus` → `410 Gone`.
 
 - `validarSeccion`: `publicada`, si existe, debe ser booleano (mensaje como el de `enPortada`).
 - `ensamblarPrincipal`: genera las dos portadas (`PORTADAS`), y `copiarRaiz` excluye **todas** las plantillas de `PORTADAS` (ya no solo `index.html`) para no copiarlas con los marcadores sin rellenar.
