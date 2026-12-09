@@ -208,7 +208,7 @@ Ver [02-arquitectura.md](02-arquitectura.md).
 | | |
 |---|---|
 | URL | https://ododex.com/es/itv |
-| Repositorio | local `es-itv` (rama `main`); sin remoto en GitHub todavía |
+| Repositorio | `github.com/jbermejo14/itv-es`; rama `main` |
 | Worker | `ododex-itv` |
 | Ficheros | ~3 050 (~600 páginas; 363 en el sitemap) |
 | Pruebas | 394 |

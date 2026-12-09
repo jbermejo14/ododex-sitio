@@ -52,7 +52,7 @@ Si el disco falla, se pierde casi todo el trabajo publicado. **Acción:**
   - pasar los códigos.
 - [ ] **Limpieza:** borrar los ficheros sueltos de un subagente en `multas-dgt`: `.claude/launch.json`, `_t.mjs` y `_t2.mjs`.
 - [ ] **Limpieza en prix-carburants-fr:** borrar `.ed_tmp.mjs` (vacío) y `.claude/` de la raíz del proyecto.
-- [ ] **GitHub:** crear remoto para `es-itv` y `zaratram-live` (ver [14-repositorios.md](14-repositorios.md)).
+- [ ] **GitHub:** crear remoto para `zaratram-live` (retirada; ver [14-repositorios.md](14-repositorios.md)). `es-itv` subido el 9/12/2026.
 - [ ] **Revisión legal** de las mentions légales, confidentialité y cookies en francés.
 - [ ] **Diario:** pulsar "Actualizar gasolineras".
 - [ ] **Enero:** revisar si hay nuevas tablas de impuestos en el BOE.
@@ -107,7 +107,7 @@ Si el disco falla, se pierde casi todo el trabajo publicado. **Acción:**
 - Revisar las tarifas cada enero y completar las de confianza baja (Baleares, Galicia, C. Valenciana, Navarra, La Rioja, Ceuta) y Murcia con su fuente primaria.
 - Completar en OpenStreetMap los centros sin operador, horario o dirección (70 % de las fichas), o cruzar con los listados abiertos de C. Valenciana, Castilla-La Mancha, Castilla y León y Extremadura.
 - Vigilar en Search Console las fichas de centro y las páginas de año; plan B: `noindex` en las que no se indexen.
-- Subir el repositorio `es-itv` a GitHub.
+- ~~Subir el repositorio `es-itv` a GitHub.~~ Hecho el 9/12/2026 (`jbermejo14/itv-es`).
 
 ### ZFE Francia (zfe-fr)
 - Sustituir `public/datos/aires.geojson` por el fichero oficial de la Base Nationale des ZFE, verificar los SIREN, `perimeterLabel` e `infoUrl` de `data/zfe-cities.json` y poner `AIRES_DATA_IS_SAMPLE = false`. Hasta entonces no publicar.

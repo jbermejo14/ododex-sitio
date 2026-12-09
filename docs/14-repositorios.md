@@ -16,7 +16,7 @@ Regla: actualizar esta tabla cada vez que se cree, renombre, retire o cambie de 
 |---|---|---|---|---|
 | `/es/multas` | `multas-dgt` | https://github.com/jbermejo14/multas-dgt | `fix/seo-legal-audit` | `main` de GitHub está atrasado |
 | `/es/impuestos` | `calculadora-impuestos` | https://github.com/jbermejo14/calculadora-impuestos | `feature/nextjs-migration` | |
-| `/es/itv` | `es-itv` | **sin remoto** | `main` | pendiente de crear en GitHub |
+| `/es/itv` | `es-itv` | https://github.com/jbermejo14/itv-es | `main` | el nombre del repo no coincide con el de la carpeta; subido el 9/12/2026 |
 | `/es/gasolineras` | `gasolineras` | https://github.com/jbermejo14/gasolineras | `feature/seo-programatico-nextjs` | |
 | `/es/electrico-vs-gasolina` | `electrico-vs-gasolina` | https://github.com/jbermejo14/electrico-vs-gasolina | `main` | |
 | `/es/zbe` | `zbe-map` | https://github.com/jbermejo14/zbe-map | `refactor/zbe-reglas-oficiales-seo` | |
