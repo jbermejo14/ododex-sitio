@@ -37,6 +37,27 @@
     "worker": "ododex-electrico-vs-gasolina"
   },
   {
+    "ruta": "/es/renting-vs-compra",
+    "proyecto": "../renting-vs-compra",
+    "nombre": "Renting o compra",
+    "descripcion": "Compara el coste real de un coche en renting frente a comprarlo al contado o financiado, con seguro, mantenimiento, reventa y deducción fiscal.",
+    "worker": "ododex-renting-vs-compra"
+  },
+  {
+    "ruta": "/es/valor-venal",
+    "proyecto": "../valor-venal",
+    "nombre": "Valor venal de coches",
+    "descripcion": "Calcula el valor venal y fiscal oficial de tu coche en 2026 según las tablas de Hacienda (BOE) para seguros, ITP o herencias.",
+    "worker": "ododex-valor-venal"
+  },
+  {
+    "ruta": "/es/matricula",
+    "proyecto": "../matricula",
+    "nombre": "Año por matrícula",
+    "descripcion": "Consulta el año de matriculación, la antigüedad, cuándo pasa la ITV y la etiqueta ambiental DGT de cualquier matrícula española.",
+    "worker": "ododex-matricula"
+  },
+  {
     "ruta": "/es/zbe",
     "proyecto": "../zbe-map",
     "nombre": "Zonas de bajas emisiones",
@@ -181,6 +202,47 @@
     "nombre": "Permis à points & stages",
     "descripcion": "Simulez le retrait de points et vos amendes selon le Code de la route 2026 et trouvez un stage agréé en préfecture (+4 points).",
     "worker": "ododex-permis-points",
+    "publicada": true
+  },
+  {
+    "ruta": "/fr/malus-ecologique",
+    "proyecto": "../malus-ecologique-fr",
+    "nombre": "Malus écologique & poids",
+    "descripcion": "Calculez gratuitement le malus écologique CO₂ 2026 et le malus au poids (WLTP) pour votre véhicule neuf ou importé.",
+    "worker": "ododex-malus-ecologique",
+    "publicada": true
+  },
+  {
+    "ruta": "/fr/plaque-immatriculation",
+    "proyecto": "../plaque-immatriculation-fr",
+    "nombre": "Âge & Crit'Air par plaque",
+    "descripcion": "Estimez l'année d'immatriculation, la date du contrôle technique et la vignette Crit'Air depuis une plaque SIV ou FNI.",
+    "worker": "ododex-plaque-immatriculation",
+    "publicada": true
+  },
+  {
+    "ruta": "/fr/rappels",
+    "proyecto": "../recalls-web",
+    "nombre": "Rappels constructeurs",
+    "descripcion": "Campagnes officielles de rappel Safety Gate (UE) pour voitures et motos, par marque et modèle.",
+    "worker": "ododex-rappels",
+    "entorno": {
+      "RECALLS_LANG": "fr"
+    },
+    "exportacion": "out-fr",
+    "scriptBuild": "build:fr",
+    "paginasSoloHtml": [
+      "campana/*",
+      "marca/*/*"
+    ],
+    "publicada": true
+  },
+  {
+    "ruta": "/fr/loa-lld-ou-achat",
+    "proyecto": "../loa-lld-ou-achat-fr",
+    "nombre": "LOA, LLD ou achat",
+    "descripcion": "Comparez le coût réel entre LOA, LLD et achat comptant ou à crédit (apport, entretien, revente et fiscalité).",
+    "worker": "ododex-loa-lld-ou-achat",
     "publicada": true
   }
 ]

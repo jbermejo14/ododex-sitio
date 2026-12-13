@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos d'Ododex : mission et sources de données | Ododex</title>
+  <meta name="description" content="Découvrez Ododex France, notre démarche de transparence pour les automobilistes et les sources publiques utilisées (data.economie.gouv.fr, Légifrance, UTAC-OTC).">
+  <link rel="canonical" href="<!-- ORIGEN -->/fr/a-propos">
+  <meta property="og:url" content="<!-- ORIGEN -->/fr/a-propos">
+  <meta property="og:site_name" content="Ododex">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="À propos d'Ododex : mission et sources de données | Ododex">
+  <meta property="og:description" content="Découvrez Ododex France, notre démarche de transparence pour les automobilistes et les sources publiques utilisées (data.economie.gouv.fr, Légifrance, UTAC-OTC).">
+  <meta property="og:image" content="<!-- ORIGEN -->/brand/ododex-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/ododex-favicon.svg">
+  <link rel="stylesheet" href="/estilos.css">
+  <script>
+    (function () {
+      var theme = null;
+      try {
+        var saved = localStorage.getItem('ododex-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+        if (!theme) {
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          theme = prefersDark ? 'dark' : 'light';
+        }
+      } catch (e) {
+        theme = 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <!-- ADSENSE -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <a class="brand" href="/fr" aria-label="Ododex, accueil">
+        <img class="brand-logo brand-logo-light" src="/brand/ododex-logo-light.svg" alt="Ododex" width="116" height="28">
+        <img class="brand-logo brand-logo-dark" src="/brand/ododex-logo-dark.svg" alt="Ododex" width="116" height="28">
+      </a>
+      <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Changer de thème clair/sombre">
+        <span class="theme-when-light" aria-hidden="true">☾</span>
+        <span class="theme-when-dark" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <h1 class="page-title">À propos d'Ododex</h1>
+    <p class="page-intro">Les données de votre voiture, en clair, sans inscription ni mur payant.</p>
+
+    <div class="prose">
+      <h2>Notre mission</h2>
+      <p>Ododex est né avec un objectif simple : transformer les données publiques dispersées de l'automobile en outils rapides, lisibles et utiles pour chaque conducteur en France et en Europe.</p>
+      <p>Connaître le coût réel d'une carte grise, le barème d'un excès de vitesse ou les tarifs du contrôle technique ne devrait pas exiger de parcourir plusieurs sites administratifs ou des tableaux complexes.</p>
+
+      <h2>Un site indépendant</h2>
+      <p>Ododex est un projet technique <strong>totalement indépendant</strong>. Il n'appartient ni à l'État français, ni à l'ANTS, ni à aucun organisme public, réseau de stations ou constructeur automobile.</p>
+      <p>Nous finançons l'hébergement et la mise à jour quotidienne des données grâce à la publicité (Google AdSense) et, le cas échéant, à des liens d'affiliation clairement signalés.</p>
+
+      <h2>Sources officielles</h2>
+      <ul>
+        <li><strong>Prix des carburants :</strong> jeu de données ouvert du ministère de l'Économie (<code>data.economie.gouv.fr</code>), actualisé chaque jour.</li>
+        <li><strong>Carte grise et barème kilométrique :</strong> barèmes fiscaux et taxes régionales publiés au Journal officiel et sur Service-Public.fr.</li>
+        <li><strong>Amendes, radars et permis à points :</strong> Code de la route (Légifrance) et données publiques de la Sécurité routière.</li>
+        <li><strong>Contrôle technique :</strong> comparateur officiel des prix des centres agréés (<code>prix-controle-technique.gouv.fr</code> / UTAC-OTC).</li>
+        <li><strong>ZFE et Crit'Air :</strong> Base nationale des ZFE et arrêtés municipaux ou métropolitains.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>Si vous constatez une donnée obsolète ou souhaitez signaler une erreur, rendez-vous sur notre <a href="/fr/contact">page de contact</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">Ododex</p>
+    <div class="footer-legal">
+      <a href="/fr/a-propos">À propos</a>
+      <a href="/fr/contact">Contact</a>
+      <a href="/fr/prix-carburants/mentions-legales">Mentions légales</a>
+      <a href="/fr/prix-carburants/confidentialite">Confidentialité</a>
+      <a href="/fr/prix-carburants/cookies">Cookies</a>
+      <a href="/" hreflang="es" lang="es">Versión en español</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ododex-theme', next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

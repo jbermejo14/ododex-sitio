@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generado": "2026-12-02T13:29:03.989Z",
+  "generado": "2026-12-13T09:00:00.000Z",
   "secciones": [
     {
       "ruta": "/fr/prix-carburants",
@@ -41,6 +41,26 @@
       "ruta": "/fr/permis-points",
       "nombre": "Permis à points & stages",
       "descripcion": "Simulez le retrait de points et vos amendes selon le Code de la route 2026 et trouvez un stage agréé en préfecture (+4 points)."
+    },
+    {
+      "ruta": "/fr/malus-ecologique",
+      "nombre": "Malus écologique & poids",
+      "descripcion": "Calculez gratuitement le malus écologique CO₂ 2026 et le malus au poids (WLTP) pour votre véhicule neuf ou importé."
+    },
+    {
+      "ruta": "/fr/plaque-immatriculation",
+      "nombre": "Âge & Crit'Air par plaque",
+      "descripcion": "Estimez l'année d'immatriculation, la date du contrôle technique et la vignette Crit'Air depuis une plaque SIV ou FNI."
+    },
+    {
+      "ruta": "/fr/rappels",
+      "nombre": "Rappels constructeurs",
+      "descripcion": "Campagnes officielles de rappel Safety Gate (UE) pour voitures et motos, par marque et modèle."
+    },
+    {
+      "ruta": "/fr/loa-lld-ou-achat",
+      "nombre": "LOA, LLD ou achat",
+      "descripcion": "Comparez le coût réel entre LOA, LLD et achat comptant ou à crédit (apport, entretien, revente et fiscalité)."
     }
   ],
   "enlaces": {

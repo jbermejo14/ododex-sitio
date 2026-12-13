@@ -22,6 +22,9 @@ Estado a **18 de noviembre de 2026**.
 | [12-proyectos-francia.md](12-proyectos-francia.md) | Documentación técnica y fichas de los 7 servicios desplegados en Francia (/fr/). |
 | [13-auditoria-negocio-y-seo-2026-11-23.md](13-auditoria-negocio-y-seo-2026-11-23.md) | Auditoría de negocio y SEO de toda la red en producción, web a web, con expansión por países, nichos futuros y plan. |
 | [14-repositorios.md](14-repositorios.md) | Tabla única de repositorios: carpeta, remoto en GitHub y rama publicada de cada web. |
+| [15-auditoria-espana-gsc-2026-12.md](15-auditoria-espana-gsc-2026-12.md) | Auditoría de las webs de España (SEO, datos, diseño, notas) y análisis de Google Search Console (05/12/2026). |
+| [16-analisis-negocio-y-cartera-2026-12.md](16-analisis-negocio-y-cartera-2026-12.md) | Análisis de negocio de toda la cartera: qué funciona, qué no convence, qué mejorar y próximas webs a lanzar (06/12/2026). |
+| [17-auditoria-francia-2026-12.md](17-auditoria-francia-2026-12.md) | Auditoría de las 10 webs de Francia: datos, diseño, SEO, puntuación y potencial (06/12/2026). |
 
 Si tienes prisa, lee primero la sección **"Riesgos abiertos"** de [06-pendientes-y-mejoras.md](06-pendientes-y-mejoras.md) y después [04-operaciones.md](04-operaciones.md).
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generado": "2026-12-02T16:50:14.555Z",
+  "generado": "2026-12-13T09:30:00.000Z",
   "secciones": [
     {
       "ruta": "/es/multas",
@@ -26,6 +26,21 @@
       "ruta": "/es/electrico-vs-gasolina",
       "nombre": "Eléctrico o gasolina",
       "descripcion": "Calcula cuánto cuesta el kilómetro con un coche eléctrico frente a uno de gasolina o diésel, con los precios medios de hoy en tu provincia."
+    },
+    {
+      "ruta": "/es/renting-vs-compra",
+      "nombre": "Renting o compra",
+      "descripcion": "Compara el coste real de un coche en renting frente a comprarlo al contado o financiado, con seguro, mantenimiento, reventa y deducción fiscal."
+    },
+    {
+      "ruta": "/es/valor-venal",
+      "nombre": "Valor venal de coches",
+      "descripcion": "Calcula el valor venal y fiscal oficial de tu coche en 2026 según las tablas de Hacienda (BOE) para seguros, ITP o herencias."
+    },
+    {
+      "ruta": "/es/matricula",
+      "nombre": "Año por matrícula",
+      "descripcion": "Consulta el año de matriculación, la antigüedad, cuándo pasa la ITV y la etiqueta ambiental DGT de cualquier matrícula española."
     },
     {
       "ruta": "/es/zbe",
