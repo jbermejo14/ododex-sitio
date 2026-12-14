@@ -807,3 +807,60 @@ Cada web francesa (`prix-carburants-fr`, `radars-fr`, `controle-technique-fr`, `
 - `construir.mjs` elige el fichero de red según el idioma de la ruta (prueba de la función que lo decide).
 - Ejecución real: `npm run red:fr` con los `dist*` actuales; informe de páginas enlazadas.
 - Pantalla: `/fr/radars/departement/69` enlaza a carburants del Rhône, contrôle technique 69, stages 69, carte grise Auvergne-Rhône-Alpes y ZFE de Lyon; el pie de `/fr/peages` lista las otras webs francesas.
+
+## 14. Huecos de anuncio vacíos en móvil (2026-12-14)
+
+### 14.1 Motivo
+
+Cuando AdSense no sirve anuncio en un hueco (`<ins class="adsbygoogle">` con `data-ad-status="unfilled"`), su iframe sigue ocupando 375 × 375 px en móvil y el `<aside class="ad-slot">` deja un bloque vacío con el texto "Publicidad". Hay dos por página en casi todas las secciones. Las ~20 webs comparten la estructura `aside.ad-slot > ins.adsbygoogle` (§8.3), así que se corrige una sola vez en el ensamblado, no en cada web.
+
+### 14.2 Módulo `lib/anuncios-vacios.mjs`
+
+Sin dependencias de otros módulos de `lib/`.
+
+```js
+/** Atributo id del <style> insertado; sirve para no insertarlo dos veces. */
+export const ID_ESTILO_ANUNCIOS_VACIOS = "ododex-anuncios-vacios";
+
+/**
+ * Regla CSS que oculta el hueco completo cuando AdSense lo marca como no servido:
+ * aside.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]),
+ * ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+ */
+export const CSS_ANUNCIOS_VACIOS;
+
+/**
+ * Inserta `<style id="ododex-anuncios-vacios">CSS_ANUNCIOS_VACIOS</style>` justo antes del primer
+ * `</head>` (sin distinguir mayúsculas). Devuelve el html sin cambios si ya contiene el id o si
+ * no tiene `</head>`.
+ * @param {string} html
+ * @returns {string}
+ */
+export function insertarEstiloAnunciosVacios(html);
+
+/**
+ * Recorre `dir` (recursivo, fichero a fichero, sin cargarlo entero en memoria) y aplica
+ * insertarEstiloAnunciosVacios a cada fichero `.html`, reescribiéndolo solo si cambia.
+ * Lanza Error con la ruta si `dir` no existe.
+ * @param {string} dir
+ * @returns {{ revisados: number, modificados: number }}
+ */
+export function aplicarEstiloAnunciosVacios(dir);
+```
+
+### 14.3 Integración
+
+- `ensamblar` (`lib/ensamblado.mjs`) llama a `aplicarEstiloAnunciosVacios(dir)` en cada carpeta de Worker, después de copiar raíz y secciones y antes de `comprobarSalidaProduccion`. Así cubre también las páginas `<ruta>.html` que `copiarSeccion` deja fuera de la carpeta de la sección.
+- Se aplica siempre, haya o no cliente de AdSense: sin huecos la regla no afecta a nada.
+
+### 14.4 Criterios de aceptación
+
+- `tests/anuncios-vacios.test.mjs`:
+  - inserta el `<style>` antes de `</head>` y conserva el resto del documento;
+  - `</HEAD>` en mayúsculas también vale;
+  - es idempotente (aplicarlo dos veces da el mismo resultado);
+  - sin `</head>` devuelve el html igual;
+  - `aplicarEstiloAnunciosVacios` sobre una carpeta temporal con `.html` anidados, un `.txt` y un `.xml` modifica solo los `.html` y devuelve los recuentos correctos; una segunda pasada da `modificados: 0`;
+  - carpeta inexistente: Error con la ruta.
+- En `tests/ensamblado.test.mjs`, una prueba de que la salida de `ensamblar` lleva el `<style id="ododex-anuncios-vacios">` en una página de sección y en `<ruta>.html`.
+- `npm test` pasa entero.
