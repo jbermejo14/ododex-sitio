@@ -16,16 +16,16 @@ concurrency:
 jobs:
   deploy-gasolineras:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
 
     steps:
       - name: Checkout ododex-sitio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: ododex-sitio
 
       - name: Checkout gasolineras
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: jbermejo14/gasolineras
           ref: feature/seo-programatico-nextjs
@@ -34,7 +34,7 @@ jobs:
           token: ${{ secrets.GH_PAT || github.token }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "24"
 
@@ -45,6 +45,37 @@ jobs:
       - name: Instalar dependencias de gasolineras
         working-directory: gasolineras
         run: npm ci
+
+      # config/titular.json no está en git porque lleva datos personales. Sin él,
+      # el aviso legal y la privacidad se publican con marcadores "[pendiente: ...]".
+      # El secret TITULAR_JSON guarda el contenido completo del fichero local.
+      - name: Escribir datos del titular
+        working-directory: gasolineras
+        env:
+          TITULAR_JSON: ${{ secrets.TITULAR_JSON }}
+        run: |
+          if [ -z "$TITULAR_JSON" ]; then
+            echo "::error::Falta el secret TITULAR_JSON (contenido de gasolineras/config/titular.json). Añádelo en Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          printf '%s' "$TITULAR_JSON" > config/titular.json
+          node -e 'JSON.parse(require("fs").readFileSync("config/titular.json","utf8"))' \
+            || { echo "::error::El secret TITULAR_JSON no es un JSON válido."; exit 1; }
+
+      # data/historico/cache y public/historico-estaciones no están en git; sin ellos
+      # las fichas de gasolinera publican la gráfica vacía. Desde cero tarda unos
+      # 20 minutos (570 semanas desde 2016); con la caché solo baja la semana nueva.
+      - name: Restaurar caché del histórico
+        uses: actions/cache@v4
+        with:
+          path: gasolineras/data/historico/cache
+          key: historico-es-${{ github.run_id }}
+          restore-keys: historico-es-
+
+      # MITECO solo admite fechas hasta ayer: pedir el lunes en curso falla.
+      - name: Generar histórico de precios
+        working-directory: gasolineras
+        run: npm run historico -- --hasta=$(date -u -d yesterday +%F)
 
       - name: Descargar datos MITECO y compilar /es/gasolineras
         working-directory: ododex-sitio

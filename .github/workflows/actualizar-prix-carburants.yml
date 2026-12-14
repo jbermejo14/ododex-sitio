@@ -16,16 +16,16 @@ concurrency:
 jobs:
   deploy-prix-carburants:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
 
     steps:
       - name: Checkout ododex-sitio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: ododex-sitio
 
       - name: Checkout prix-carburants-fr
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: jbermejo14/fr-gasolineras
           ref: main
@@ -34,7 +34,7 @@ jobs:
           token: ${{ secrets.GH_PAT || github.token }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "24"
 
@@ -45,6 +45,22 @@ jobs:
       - name: Instalar dependencias de prix-carburants-fr
         working-directory: prix-carburants-fr
         run: npm ci
+
+      # data/historique no está en git; sin ella la compilación falla porque
+      # /historique/marque/[marque] no genera ninguna página. La caché evita
+      # volver a descargar cada día los ZIP anuales cerrados (unos 300 MB).
+      - name: Restaurar caché del histórico
+        uses: actions/cache@v4
+        with:
+          path: prix-carburants-fr/data/historique
+          key: historique-fr-${{ github.run_id }}
+          restore-keys: historique-fr-
+
+      # El histórico agrupa por marca con los nombres que descarga preparar-datos,
+      # así que preparar-datos va antes.
+      - name: Generar histórico de precios
+        working-directory: prix-carburants-fr
+        run: npm run preparar-datos && npm run historique
 
       - name: Descargar datos Francia y compilar /fr/prix-carburants
         working-directory: ododex-sitio

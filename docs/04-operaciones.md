@@ -17,6 +17,8 @@ Todos los comandos se ejecutan desde `C:\Users\Usuario\Desktop\pruebas\ododex-si
 - **Titular:** doble clic en "Actualizar gasolineras" en el escritorio. Al terminar, pulsa una tecla.
 - **Equivalente por comando:** `npm run actualizar:gasolineras`. Compila y despliega gasolineras y, a continuación, electrico-vs-gasolina (sus medias salen del mismo volcado) y la web francesa `/fr/prix-carburants` (actualiza antes su histórico con `npm run historique:fr`).
 - Si falla la descarga de MITECO (la API a veces tarda o devuelve error), basta con repetirlo más tarde. La web sigue mostrando los precios del día anterior.
+- Desde el 14/12/2026 se usa el host `energia.serviciosmin.gob.es`: el antiguo `sedeaplicaciones.minetur.gob.es` responde 503 en todo el servicio desde finales de noviembre (por eso los precios se quedaron en el 30/11).
+- **Automático (GitHub Actions):** `.github/workflows/actualizar-gasolineras.yml` (06:15 UTC) y `actualizar-prix-carburants.yml` (06:30 UTC) clonan la web, generan el histórico (con caché entre ejecuciones), compilan y despliegan. El de gasolineras necesita el secret `TITULAR_JSON` con el contenido de `gasolineras/config/titular.json`; sin él falla a propósito para no publicar el aviso legal con marcadores `[pendiente: ...]`. La primera ejecución de gasolineras tarda unos 20 minutos más porque descarga el histórico desde 2016.
 
 ### Compilar y publicar todo
 
