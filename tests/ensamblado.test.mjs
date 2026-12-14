@@ -340,6 +340,16 @@ describe("ensamblar", () => {
     assert.ok(!fs.existsSync(path.join(opciones.dist, "ads.txt")));
   });
 
+  test("inserta el estilo de anuncios vacíos en la página de sección y en <ruta>.html", () => {
+    const opciones = prepararBase();
+    escribir(path.join(tmp, "multas", "out", "index.html"), "<html><head></head><body>home</body></html>");
+    ensamblar(opciones);
+    for (const relativa of ["es/multas/index.html", "es/multas.html"]) {
+      const html = fs.readFileSync(path.join(opciones.dist, relativa), "utf8");
+      assert.ok(html.includes('<style id="ododex-anuncios-vacios">'), `falta el estilo en ${relativa}`);
+    }
+  });
+
   describe("redirecciones", () => {
     const SECCION_WORKER = { ruta: "/es/itv", proyecto: "itv", nombre: "ITV", descripcion: "Desc itv", worker: "ododex-itv" };
     const REGLAS = [
