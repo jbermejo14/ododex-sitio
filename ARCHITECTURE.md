@@ -930,3 +930,51 @@ Lo escribe la sesión principal: diario a las 10:00 UTC y manual, `npm ci` y `np
   - `comprobarFrescura`: 35 h → correcta; 37 h → incorrecta con "datos de hace 37 h"; sin fecha → incorrecta con el motivo;
   - el patrón de gasolineras no casa con el formato francés y viceversa.
 - `npm test` pasa entero.
+
+## 16. Red de enlaces: autoescuelas y ZBE (2026-12-15)
+
+Amplía la sección 10. Antes, `/es/autoescuelas` solo recibía el pie y las ciudades ZBE solo eran destino (desde los municipios de gasolineras y recarga), nunca origen. Formato de `config/red-enlaces.json` sin cambios (`version` sigue en 1).
+
+### 16.1 Autoescuelas como página de provincia
+
+- `lib/red.mjs` exporta `SECCION_AUTOESCUELAS = "/es/autoescuelas"`. Sus páginas de provincia son `/es/autoescuelas/provincia/<slug>` (mismo prefijo `provincia` que gasolineras).
+- `DESTINOS_PROVINCIA.autoescuelas`: texto « Autoescuelas en {lugar} », ruta `/es/autoescuelas/provincia/<slug>`. Se empareja con las provincias de gasolineras como las demás (`emparejarProvincias`, campo `otras.autoescuelas`).
+- Orden de enlaces (10.4 queda así; solo cambian estas tres filas):
+
+| Página (clave) | Enlaces |
+|---|---|
+| ITV centros provincia | gasolineras provincia, recarga provincia, radares provincia, **autoescuelas provincia** |
+| radares provincia | gasolineras provincia, ITV centros provincia, recarga provincia, **autoescuelas provincia** |
+| **autoescuelas provincia** | ITV centros provincia, radares provincia, gasolineras provincia, recarga provincia |
+
+- Las provincias de gasolineras, recarga y eléctrico no ganan el enlace a autoescuelas (fuera de alcance).
+- `scripts/generar-red.mjs`: `SECCIONES_CON_ENLACES` incluye `SECCION_AUTOESCUELAS`. No es obligatoria: sin su sitemap, aviso y sin esos enlaces.
+
+### 16.2 Ciudad ZBE como origen
+
+- Clave nueva: `/es/zbe/<ciudad>` para cada ciudad de `ciudadesZbe` (las páginas `/es/zbe/<slug>` del sitemap que no son `ciudades` ni `etiqueta-dgt`).
+- Provincia de la ciudad: la parte `<provincia>` de `enlacesZbe[ciudad].fuel` (`"<provincia>/<municipio>"`, provincia con slug de gasolineras). Si `fuel` es `null` o la ciudad no está en `enlacesZbe`, la ciudad no lleva enlaces.
+- Enlaces, en este orden y solo si el destino existe en su sitemap: ITV centros provincia, radares provincia. Mismos textos que 10.4 (« Centros ITV en {provincia} », « Radares DGT en {provincia} »). Los de gasolineras y recarga ya los pinta la propia web ZBE (`MunicipalityServiceLinks`); no se repiten.
+- El informe añade `ciudadesZbeOrigen`: número de ciudades ZBE con al menos un enlace.
+
+### 16.3 Uso en las webs
+
+- `es-autoescuelas`: ya lee la clave `/es/autoescuelas/provincia/<slug>` (fichas y provincias). Sin cambios de código.
+- `es-itv` y `multas-dgt`: ya pintan los enlaces de su clave de provincia. Sin cambios de código; reciben el enlace nuevo al recompilar.
+- `zbe-map`: pinta el bloque « En Ododex también » con los enlaces de `/es/zbe/<ciudad>` en la página de la ciudad y en las de etiqueta de esa ciudad (contrato en su `ARCHITECTURE.md`, sección Z12).
+
+### 16.4 Orden de compilación y despliegue
+
+1. Recompilar `/es/itv`, `/es/puntos-recarga` y `/es/multas` (sus `dist*` eran de noviembre) para que los sitemaps estén al día.
+2. `npm run red` y versionar `config/red-enlaces.json`.
+3. Recompilar `/es/autoescuelas`, `/es/zbe`, `/es/itv` y `/es/multas` con el JSON nuevo y desplegar esas cuatro.
+
+### 16.5 Criterios de aceptación
+
+- `tests/red.test.mjs`, con rutas de prueba:
+  - la provincia de autoescuelas lleva ITV, radares, gasolineras y recarga en ese orden; la de ITV y la de radares terminan en autoescuelas;
+  - una provincia de autoescuelas sin pareja en gasolineras no lleva enlaces ni es destino;
+  - la ciudad ZBE con `fuel` "malaga/malaga" lleva « Centros ITV en Málaga » y « Radares DGT en Málaga »; sin `fuel` no tiene clave; si falta la página de radares de su provincia, solo lleva ITV;
+  - `etiqueta-dgt` y `ciudades` nunca son clave;
+  - las pruebas anteriores siguen pasando sin cambios en sus expectativas, salvo las filas de ITV y radares que ahora pueden acabar en autoescuelas.
+- `npm test` pasa entero.

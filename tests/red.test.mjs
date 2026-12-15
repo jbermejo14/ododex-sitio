@@ -11,6 +11,7 @@ import {
   emparejarDetallado,
   nombreDeTitulo,
   NOMBRES_PROVINCIA,
+  SECCION_AUTOESCUELAS,
   SECCION_ELECTRICO,
   SECCION_GASOLINERAS,
   SECCION_ITV,
@@ -211,6 +212,81 @@ describe("generarEnlaces", () => {
   });
 });
 
+/** Rutas de prueba con autoescuelas: Madrid con pareja y Soria sin provincia de gasolineras. */
+function rutasConAutoescuelas() {
+  return {
+    ...rutasDePrueba(),
+    [SECCION_AUTOESCUELAS]: ["/es/autoescuelas/provincia/madrid", "/es/autoescuelas/provincia/soria"],
+  };
+}
+
+describe("autoescuelas como página de provincia", () => {
+  test("la provincia de autoescuelas lleva ITV, radares, gasolineras y recarga en ese orden", () => {
+    const { enlaces } = generarEnlaces({ rutas: rutasConAutoescuelas() });
+    const lista = enlaces["/es/autoescuelas/provincia/madrid"];
+    assert.deepEqual(lista.map((e) => e.seccion), [SECCION_ITV, SECCION_MULTAS, SECCION_GASOLINERAS, SECCION_RECARGA]);
+    assert.equal(enlaces["/es/itv/centros/madrid"].at(-1).texto, "Autoescuelas en Madrid");
+    assert.equal(enlaces["/es/multas/radares/madrid"].at(-1).href, "/es/autoescuelas/provincia/madrid");
+  });
+  test("ITV y radares terminan en autoescuelas", () => {
+    const { enlaces } = generarEnlaces({ rutas: rutasConAutoescuelas() });
+    assert.deepEqual(enlaces["/es/itv/centros/madrid"].map((e) => e.seccion), [SECCION_GASOLINERAS, SECCION_RECARGA, SECCION_MULTAS, SECCION_AUTOESCUELAS]);
+    assert.deepEqual(enlaces["/es/multas/radares/madrid"].map((e) => e.seccion), [SECCION_GASOLINERAS, SECCION_ITV, SECCION_RECARGA, SECCION_AUTOESCUELAS]);
+  });
+  test("una provincia de autoescuelas sin pareja en gasolineras no lleva enlaces ni es destino", () => {
+    const { enlaces, informe } = generarEnlaces({ rutas: rutasConAutoescuelas() });
+    assert.equal(enlaces["/es/autoescuelas/provincia/soria"], undefined);
+    assert.ok(Object.values(enlaces).flat().every((e) => e.href !== "/es/autoescuelas/provincia/soria"));
+    assert.deepEqual(informe.provinciasSinPareja.autoescuelas, ["soria"]);
+  });
+  test("sin la sección de autoescuelas no hay enlaces hacia ella", () => {
+    const { enlaces } = generarEnlaces({ rutas: rutasDePrueba() });
+    assert.ok(Object.values(enlaces).flat().every((e) => e.seccion !== SECCION_AUTOESCUELAS));
+  });
+});
+
+describe("ciudad ZBE como origen", () => {
+  const MALAGA = { malaga: { fuel: "malaga/malaga", charging: null } };
+
+  function rutasConMalaga() {
+    return {
+      ...rutasDePrueba(),
+      [SECCION_GASOLINERAS]: [...rutasDePrueba()[SECCION_GASOLINERAS], "/es/gasolineras/provincia/malaga"],
+      [SECCION_ITV]: [...rutasDePrueba()[SECCION_ITV], "/es/itv/centros/malaga"],
+      [SECCION_MULTAS]: [...rutasDePrueba()[SECCION_MULTAS], "/es/multas/radares/malaga"],
+      [SECCION_ZBE]: ["/es/zbe/malaga", "/es/zbe/ciudades", "/es/zbe/etiqueta-dgt"],
+    };
+  }
+
+  test("lleva ITV y radares de su provincia, en ese orden", () => {
+    const { enlaces, informe } = generarEnlaces({ rutas: rutasConMalaga(), enlacesZbe: MALAGA });
+    assert.deepEqual(enlaces["/es/zbe/malaga"].map((e) => e.texto), ["Centros ITV en Málaga", "Radares DGT en Málaga"]);
+    assert.equal(informe.ciudadesZbeOrigen, 1);
+  });
+  test("sin fuel o sin datos de enlaces no tiene clave", () => {
+    const sinFuel = generarEnlaces({ rutas: rutasConMalaga(), enlacesZbe: { malaga: { fuel: null, charging: "malaga/malaga" } } });
+    assert.equal(sinFuel.enlaces["/es/zbe/malaga"], undefined);
+    const sinDatos = generarEnlaces({ rutas: rutasConMalaga() });
+    assert.equal(sinDatos.enlaces["/es/zbe/malaga"], undefined);
+    assert.equal(sinDatos.informe.ciudadesZbeOrigen, 0);
+  });
+  test("si falta la página de radares de su provincia, solo lleva ITV", () => {
+    const rutas = { ...rutasConMalaga(), [SECCION_MULTAS]: ["/es/multas/radares/madrid"] };
+    const { enlaces } = generarEnlaces({ rutas, enlacesZbe: MALAGA });
+    assert.deepEqual(enlaces["/es/zbe/malaga"].map((e) => e.seccion), [SECCION_ITV]);
+  });
+  test("si su provincia no está en gasolineras, no tiene clave", () => {
+    const { enlaces, informe } = generarEnlaces({ rutas: rutasConMalaga(), enlacesZbe: { malaga: { fuel: "soria/soria", charging: null } } });
+    assert.equal(enlaces["/es/zbe/malaga"], undefined);
+    assert.equal(informe.ciudadesZbeOrigen, 0);
+  });
+  test("etiqueta-dgt y ciudades nunca son clave", () => {
+    const enlacesZbe = { ...MALAGA, ciudades: { fuel: "malaga/malaga", charging: null }, "etiqueta-dgt": { fuel: "malaga/malaga", charging: null } };
+    const { enlaces } = generarEnlaces({ rutas: rutasConMalaga(), enlacesZbe });
+    assert.deepEqual(Object.keys(enlaces).filter((clave) => clave.startsWith("/es/zbe/")), ["/es/zbe/malaga"]);
+  });
+});
+
 describe("generarEnlaces con nombres compilados", () => {
   test("el texto usa el nombre del destino", () => {
     const nombres = {
@@ -252,6 +328,7 @@ function crearProyectoDePrueba(base) {
     { ruta: SECCION_MULTAS, proyecto: "../m", nombre: "Multas", descripcion: "d" },
     { ruta: SECCION_ELECTRICO, proyecto: "../e", nombre: "Eléctrico", descripcion: "d" },
     { ruta: SECCION_ZBE, proyecto: "../z", nombre: "ZBE", descripcion: "d" },
+    { ruta: SECCION_AUTOESCUELAS, proyecto: "../a", nombre: "Autoescuelas", descripcion: "d" },
   ];
   escribirFichero(base, "config/secciones.json", JSON.stringify(secciones));
   escribirFichero(base, "dist-gasolineras/es/gasolineras/sitemap.xml", sitemap("/es/gasolineras/provincia/madrid", "/es/gasolineras/provincia/madrid/alcobendas"));

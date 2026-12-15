@@ -5,6 +5,7 @@ import { dirSalidaDeWorker, leerSecciones, seccionEnPortada } from "../lib/ensam
 import {
   PATRON_TITULO_GASOLINERAS,
   PATRON_TITULO_RECARGA,
+  SECCION_AUTOESCUELAS,
   SECCION_ELECTRICO,
   SECCION_GASOLINERAS,
   SECCION_ITV,
@@ -18,7 +19,7 @@ import {
 } from "../lib/red.mjs";
 
 const DIR_BASE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SECCIONES_CON_ENLACES = [SECCION_GASOLINERAS, SECCION_RECARGA, SECCION_ITV, SECCION_MULTAS, SECCION_ELECTRICO, SECCION_ZBE];
+const SECCIONES_CON_ENLACES = [SECCION_GASOLINERAS, SECCION_RECARGA, SECCION_ITV, SECCION_MULTAS, SECCION_ELECTRICO, SECCION_ZBE, SECCION_AUTOESCUELAS];
 /** Secciones sin las que la red no tiene sentido: la referencia de todos los emparejamientos. */
 const SECCIONES_OBLIGATORIAS = [SECCION_GASOLINERAS];
 /** Sección de municipios → patrón de su <title>. */
@@ -166,6 +167,7 @@ function mostrarInforme({ informe, totalClaves, bytes, escrito }) {
   console.log(`  emparejados con recarga por slug o clave igual: ${informe.municipiosIguales}`);
   console.log(`  emparejados con recarga por contención: ${informe.municipiosContencion}`);
   console.log(`Ciudades ZBE enlazadas: ${informe.ciudadesZbeEnlazadas}`);
+  console.log(`Ciudades ZBE con enlaces propios: ${informe.ciudadesZbeOrigen}`);
   console.log(`Claves en enlaces: ${totalClaves}; config/red-enlaces.json: ${bytes} bytes`);
   console.log(escrito ? "config/red-enlaces.json actualizado." : "Sin cambios: config/red-enlaces.json no se reescribe.");
 }
