@@ -1,0 +1,32 @@
+name: Vigilar datos caducados en producción
+
+# Comprueba en ododex.com la fecha de los datos de las secciones que se actualizan cada día
+# (ver §15 de ARCHITECTURE.md). Si falla, GitHub avisa por correo al titular.
+on:
+  schedule:
+    # Todos los días a las 10:00 UTC, cuando ya han terminado las actualizaciones diarias.
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout ododex-sitio
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Comprobar la fecha de los datos publicados
+        run: npm run vigilar:frescura

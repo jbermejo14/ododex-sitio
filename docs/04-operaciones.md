@@ -19,6 +19,8 @@ Todos los comandos se ejecutan desde `C:\Users\Usuario\Desktop\pruebas\ododex-si
 - Si falla la descarga de MITECO (la API a veces tarda o devuelve error), basta con repetirlo más tarde. La web sigue mostrando los precios del día anterior.
 - Desde el 14/12/2026 se usa el host `energia.serviciosmin.gob.es`: el antiguo `sedeaplicaciones.minetur.gob.es` responde 503 en todo el servicio desde finales de noviembre (por eso los precios se quedaron en el 30/11).
 - **Automático (GitHub Actions):** `.github/workflows/actualizar-gasolineras.yml` (06:15 UTC) y `actualizar-prix-carburants.yml` (06:30 UTC) clonan la web, generan el histórico (con caché entre ejecuciones), compilan y despliegan. El de gasolineras necesita el secret `TITULAR_JSON` con el contenido de `gasolineras/config/titular.json`; sin él falla a propósito para no publicar el aviso legal con marcadores `[pendiente: ...]`. La primera ejecución de gasolineras tarda unos 20 minutos más porque descarga el histórico desde 2016.
+- **ZBE (`actualizar-zbe.yml`, 07:00 UTC):** descarga la versión diaria de Atlas ZBE, recalcula el estado de cada ZBE con la fecha de hoy (`npm run atlaszbe:actualizar` en zbe-map), compila y despliega `/es/zbe`. Usa el mismo secret `TITULAR_JSON`.
+- **Vigilante (`vigilar-frescura.yml`, 10:00 UTC):** comprueba en ododex.com que gasolineras y prix-carburants tienen datos de menos de 36 h (`npm run vigilar:frescura`). Si falla, GitHub manda un correo: mira qué workflow no ha publicado.
 
 ### Compilar y publicar todo
 

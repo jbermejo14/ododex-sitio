@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node scripts/construir.mjs",
     "build:sin-compilar": "node scripts/construir.mjs --sin-compilar",
+    "vigilar:frescura": "node scripts/vigilar-frescura.mjs",
     "red": "node scripts/generar-red.mjs",
     "red:fr": "node scripts/generar-red-fr.mjs",
     "preview": "node scripts/previsualizar.mjs",

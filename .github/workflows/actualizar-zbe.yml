@@ -1,0 +1,78 @@
+name: Actualizar ZBE (/es/zbe)
+
+on:
+  schedule:
+    # Todos los días a las 07:00 UTC. Atlas ZBE publica su versión diaria hacia las 05:20 UTC.
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-zbe
+  cancel-in-progress: false
+
+jobs:
+  deploy-zbe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout ododex-sitio
+        uses: actions/checkout@v5
+        with:
+          path: ododex-sitio
+
+      - name: Checkout zbe-map
+        uses: actions/checkout@v5
+        with:
+          repository: jbermejo14/zbe-map
+          ref: refactor/zbe-reglas-oficiales-seo
+          path: zbe-map
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Instalar dependencias de ododex-sitio
+        working-directory: ododex-sitio
+        run: npm ci
+
+      - name: Instalar dependencias de zbe-map
+        working-directory: zbe-map
+        run: npm ci
+
+      # config/titular.json no está en git porque lleva datos personales. Sin él,
+      # el aviso legal y la privacidad se publican con marcadores "[pendiente: ...]".
+      - name: Escribir datos del titular
+        working-directory: zbe-map
+        env:
+          TITULAR_JSON: ${{ secrets.TITULAR_JSON }}
+        run: |
+          if [ -z "$TITULAR_JSON" ]; then
+            echo "::error::Falta el secret TITULAR_JSON (contenido de config/titular.json). Añádelo en Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          printf '%s' "$TITULAR_JSON" > config/titular.json
+          node -e 'JSON.parse(require("fs").readFileSync("config/titular.json","utf8"))' \
+            || { echo "::error::El secret TITULAR_JSON no es un JSON válido."; exit 1; }
+
+      # Descarga la versión del día de Atlas ZBE y recalcula el estado de cada ZBE con la
+      # fecha de hoy: así una ZBE pasa a multar el día que toca sin intervención manual.
+      - name: Actualizar datos de Atlas ZBE
+        working-directory: zbe-map
+        run: npm run atlaszbe:actualizar
+
+      - name: Compilar /es/zbe
+        working-directory: ododex-sitio
+        run: npm run build -- --solo /es/zbe
+
+      - name: Desplegar /es/zbe en Cloudflare Workers
+        working-directory: ododex-sitio
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy -- --solo /es/zbe

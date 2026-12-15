@@ -909,6 +909,8 @@ export function comprobarFrescura(seccion, html, ahora);
 
 Las 36 h son constantes con nombre si se repiten.
 
+Una fecha de los datos posterior a `ahora` en más de 1 h es incorrecta (motivo "la fecha de los datos está en el futuro"): señala un error de formato o de zona horaria, no datos frescos.
+
 ### 15.3 Script `scripts/vigilar-frescura.mjs`
 
 - Para cada sección de `SECCIONES_VIGILADAS`, descarga `https://ododex.com<ruta>` (origen leído de `config/produccion.json` con `leerProduccion`), con tiempo límite de 30 s por página.
