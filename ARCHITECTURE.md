@@ -864,3 +864,67 @@ export function aplicarEstiloAnunciosVacios(dir);
   - carpeta inexistente: Error con la ruta.
 - En `tests/ensamblado.test.mjs`, una prueba de que la salida de `ensamblar` lleva el `<style id="ododex-anuncios-vacios">` en una página de sección y en `<ruta>.html`.
 - `npm test` pasa entero.
+
+## 15. Vigilante de datos caducados en producción (2026-12-15)
+
+### 15.1 Motivo
+
+Del 30/11 al 14/12 `/es/gasolineras` mostró precios de hace dos semanas con el título "precios hoy": la API de MITECO cambió de host y la actualización diaria fallaba sin que nadie lo viera. Un fallo de compilación no es la única causa posible (workflow desactivado por GitHub tras 60 días sin actividad, despliegue manual desde otro equipo con datos viejos, secret que falta), así que se vigila lo que de verdad ve el usuario: la fecha de los datos en la página publicada. Si un workflow programado falla, GitHub avisa por correo al titular.
+
+### 15.2 Módulo `lib/frescura.mjs`
+
+Puro: sin red ni E/S.
+
+```js
+/**
+ * Secciones vigiladas. `patron` captura día, mes, año, hora y minuto de la fecha de los datos
+ * tal como aparece en el HTML publicado.
+ * @type {readonly { ruta: string, patron: RegExp, horasMaximas: number }[]}
+ */
+export const SECCIONES_VIGILADAS = [
+  { ruta: "/es/gasolineras", patron: /(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/, horasMaximas: 36 },
+  { ruta: "/fr/prix-carburants", patron: /(\d{2})\/(\d{2})\/(\d{4}) à (\d{2}):(\d{2})/, horasMaximas: 36 },
+];
+
+/**
+ * Primera fecha que casa con `patron` en `html`, interpretada como hora UTC (el desfase de 1-2 h con
+ * la hora local es despreciable frente al margen de 36 h). null si no hay ninguna o no es una fecha real
+ * (por ejemplo 31/02).
+ * @param {string} html
+ * @param {RegExp} patron
+ * @returns {Date | null}
+ */
+export function extraerFechaDatos(html, patron);
+
+/**
+ * @param {{ ruta: string, patron: RegExp, horasMaximas: number }} seccion
+ * @param {string} html
+ * @param {Date} ahora
+ * @returns {{ ruta: string, fecha: Date | null, horas: number | null, correcta: boolean, motivo: string }}
+ *   `horas`: antigüedad redondeada a una décima. `motivo` en español: "datos de hace N h" o
+ *   "no se encuentra la fecha de los datos en la página".
+ */
+export function comprobarFrescura(seccion, html, ahora);
+```
+
+Las 36 h son constantes con nombre si se repiten.
+
+### 15.3 Script `scripts/vigilar-frescura.mjs`
+
+- Para cada sección de `SECCIONES_VIGILADAS`, descarga `https://ododex.com<ruta>` (origen leído de `config/produccion.json` con `leerProduccion`), con tiempo límite de 30 s por página.
+- Imprime una línea por sección: ruta, fecha encontrada, antigüedad y "correcta" o el motivo.
+- Sale con código 1 si alguna sección no es correcta o no se pudo descargar (el error de red cuenta como sección incorrecta, con la URL y el motivo), 0 si todas lo son.
+- npm script `vigilar:frescura`.
+
+### 15.4 Workflow `.github/workflows/vigilar-frescura.yml`
+
+Lo escribe la sesión principal: diario a las 10:00 UTC y manual, `npm ci` y `npm run vigilar:frescura`. Sin secretos.
+
+### 15.5 Criterios de aceptación
+
+- `tests/frescura.test.mjs`, sin red:
+  - extrae la fecha de un HTML de gasolineras ("14/12/2026 16:40") y de uno francés ("14/12/2026 à 15:49");
+  - devuelve null sin fecha y con una fecha imposible (31/02/2026 10:00);
+  - `comprobarFrescura`: 35 h → correcta; 37 h → incorrecta con "datos de hace 37 h"; sin fecha → incorrecta con el motivo;
+  - el patrón de gasolineras no casa con el formato francés y viceversa.
+- `npm test` pasa entero.
