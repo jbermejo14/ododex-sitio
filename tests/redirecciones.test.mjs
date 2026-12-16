@@ -12,7 +12,7 @@ import {
 import { leerSecciones, dirExportacionDeSeccion } from "../lib/ensamblado.mjs";
 
 const DIR_BASE = path.join(import.meta.dirname, "..");
-const REGLAS_REALES = 43;
+const REGLAS_REALES = 47;
 const REGLA = { desde: "/centros", hasta: "/es/itv/centros" };
 
 let tmp;
@@ -86,7 +86,7 @@ describe("leerRedirecciones", () => {
     assert.throws(() => leerRedirecciones(escribirConfig({ reglas: reglasNumeradas(101) })), /101 reglas.*100/);
   });
 
-  test("config/redirecciones.json real es válido y tiene 43 reglas", () => {
+  test("config/redirecciones.json real es válido y tiene 47 reglas", () => {
     const reglas = leerRedirecciones(path.join(DIR_BASE, "config", "redirecciones.json"));
     assert.equal(reglas.length, REGLAS_REALES);
   });
@@ -235,7 +235,7 @@ describe("redirecciones reales contra las exportaciones en disco", () => {
   const SEGMENTOS_RAIZ_SIMULADA = ["es", "fr", "en"];
   const FICHEROS_RAIZ_SIMULADA = ["index.html", "contacto.html", "sobre-nosotros.html"];
 
-  test("las 43 reglas apuntan a páginas existentes", (t) => {
+  test("las 47 reglas apuntan a páginas existentes", (t) => {
     const secciones = leerSecciones(path.join(DIR_BASE, "config", "secciones.json"));
     const destinos = secciones.map((seccion) => ({
       ruta: seccion.ruta,

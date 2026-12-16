@@ -978,3 +978,12 @@ Amplía la sección 10. Antes, `/es/autoescuelas` solo recibía el pie y las ciu
   - `etiqueta-dgt` y `ciudades` nunca son clave;
   - las pruebas anteriores siguen pasando sin cambios en sus expectativas, salvo las filas de ITV y radares que ahora pueden acabar en autoescuelas.
 - `npm test` pasa entero.
+
+### 12.6 Ampliación del 16/12/2026
+
+La exportación de Search Console del 16/12 (1 904 páginas 404; muestra de 1 000) tenía 959 que aún respondían 404 por el mismo motivo de 12.1. Se añaden cuatro reglas de familias que pertenecen a una sola sección (47 en total):
+
+- `/autoescuela` → `/es/autoescuelas/autoescuela` y `/centro-examen` → `/es/autoescuelas/centro-examen` (749 de la muestra).
+- `/voiture` → `/fr/bareme-kilometrique/voiture` (46) y `/ville` → `/fr/controle-technique/ville` (28).
+
+Siguen en 404 a propósito, por ambiguas o por no existir ya: `/provincia/…` (gasolineras, recarga y autoescuelas), las ciudades de `/es/zbe` sin prefijo y `/fr/controle-technique/departement/<texto>`. Estas últimas eran enlaces de una compilación antigua con el teléfono o la web del centro en lugar del departamento; la compilación actual ya no los genera.
