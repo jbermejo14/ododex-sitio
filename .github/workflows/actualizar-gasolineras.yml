@@ -65,17 +65,35 @@ jobs:
       # data/historico/cache y public/historico-estaciones no están en git; sin ellos
       # las fichas de gasolinera publican la gráfica vacía. Desde cero tarda unos
       # 20 minutos (570 semanas desde 2016); con la caché solo baja la semana nueva.
+      # Restaurar y guardar van en pasos separados: actions/cache@v4 solo guarda si
+      # el trabajo termina bien, y con una sola semana fallida (el script sale con 1)
+      # no se guardaba nunca y cada día se volvían a bajar las 570 semanas.
       - name: Restaurar caché del histórico
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: gasolineras/data/historico/cache
           key: historico-es-${{ github.run_id }}
           restore-keys: historico-es-
 
       # MITECO solo admite fechas hasta ayer: pedir el lunes en curso falla.
+      # Un fallo del histórico no debe impedir publicar los precios del día: la
+      # gráfica de una semana que falte se completa en la ejecución siguiente.
       - name: Generar histórico de precios
+        id: historico
+        continue-on-error: true
         working-directory: gasolineras
         run: npm run historico -- --hasta=$(date -u -d yesterday +%F)
+
+      - name: Guardar caché del histórico
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: gasolineras/data/historico/cache
+          key: historico-es-${{ github.run_id }}
+
+      - name: Avisar si el histórico falló
+        if: steps.historico.outcome == 'failure'
+        run: echo "::warning::El histórico de precios falló (ver el paso « Generar histórico de precios »). Se publican los precios del día; las semanas que faltan se descargan en la próxima ejecución."
 
       - name: Descargar datos MITECO y compilar /es/gasolineras
         working-directory: ododex-sitio
