@@ -46,6 +46,21 @@ jobs:
         working-directory: prix-carburants-fr
         run: npm ci
 
+      # config/titular.json no está en git porque lleva datos personales. Sin él,
+      # las menciones legales y la confidencialidad se publican con "[à compléter : ...]".
+      - name: Escribir datos del titular
+        working-directory: prix-carburants-fr
+        env:
+          TITULAR_JSON: ${{ secrets.TITULAR_JSON }}
+        run: |
+          if [ -z "$TITULAR_JSON" ]; then
+            echo "::error::Falta el secret TITULAR_JSON (contenido de config/titular.json). Añádelo en Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          printf '%s' "$TITULAR_JSON" > config/titular.json
+          node -e 'JSON.parse(require("fs").readFileSync("config/titular.json","utf8"))' \
+            || { echo "::error::El secret TITULAR_JSON no es un JSON válido."; exit 1; }
+
       # data/historique no está en git; sin ella la compilación falla porque
       # /historique/marque/[marque] no genera ninguna página. La caché evita
       # volver a descargar cada día los ZIP anuales cerrados (unos 300 MB).

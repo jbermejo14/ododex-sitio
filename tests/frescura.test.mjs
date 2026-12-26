@@ -11,6 +11,10 @@ const FECHA_ES = new Date(Date.UTC(2026, 11, 14, 16, 40));
 test("extrae la fecha de gasolineras y la francesa", () => {
   assert.deepEqual(extraerFechaDatos(HTML_ES, GASOLINERAS.patron), FECHA_ES);
   assert.deepEqual(extraerFechaDatos(HTML_FR, FRANCIA.patron), new Date(Date.UTC(2026, 11, 14, 15, 49)));
+  assert.deepEqual(
+    extraerFechaDatos("<p>Actualizado 26/12/2026 9:05:12</p>", GASOLINERAS.patron),
+    new Date(Date.UTC(2026, 11, 26, 9, 5)),
+  );
 });
 
 test("devuelve null sin fecha o con fecha imposible", () => {
