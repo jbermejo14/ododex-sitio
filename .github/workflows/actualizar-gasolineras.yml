@@ -1,9 +1,8 @@
 name: Actualizar gasolineras (/es/gasolineras)
 
 on:
-  schedule:
-    # Todos los días a las 06:15 UTC (07:15 CET / 08:15 CEST)
-    - cron: "15 6 * * *"
+  # Desactivado el cron diario en GitHub Actions porque MITECO bloquea las IPs de los runners (Azure US).
+  # La actualización diaria se ejecuta desde el PC local con "Actualizar gasolineras.bat" --sin-pausa.
   workflow_dispatch:
 
 permissions:

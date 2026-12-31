@@ -1,10 +1,21 @@
 @echo off
+chcp 65001 > nul
 cd /d "%~dp0"
-echo Actualizando precios de gasolineras...
-call npm run actualizar:gasolineras
-if %ERRORLEVEL% EQU 0 (
-  echo Listo: los precios de gasolineras se han actualizado y publicado.
+set "SIN_PAUSA=0"
+if /I "%~1"=="--sin-pausa" set "SIN_PAUSA=1"
+if /I "%~1"=="/auto" set "SIN_PAUSA=1"
+
+echo [%DATE% %TIME%] Actualizando /es/gasolineras y /es/electrico-vs-gasolina...
+call npm run actualizar:gasolineras:es
+set "CODIGO=%ERRORLEVEL%"
+
+if "%CODIGO%"=="0" (
+  echo.
+  echo [%DATE% %TIME%] Listo: /es/gasolineras y /es/electrico-vs-gasolina actualizados y publicados.
 ) else (
-  echo ERROR: no se pudo actualizar. Revisa los mensajes de arriba.
+  echo.
+  echo [%DATE% %TIME%] ERROR ^(codigo %CODIGO%^): no se pudo actualizar. Revisa los mensajes de arriba.
 )
-pause
+
+if "%SIN_PAUSA%"=="0" pause
+exit /b %CODIGO%
