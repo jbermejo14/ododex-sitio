@@ -47,7 +47,7 @@
     "ruta": "/es/valor-venal",
     "proyecto": "../valor-venal",
     "nombre": "Valor venal de coches",
-    "descripcion": "Calcula el valor venal y fiscal oficial de tu coche en 2026 según las tablas de Hacienda (BOE) para seguros, ITP o herencias.",
+    "descripcion": "Calcula el valor venal y fiscal oficial de tu coche en 2027 según las tablas de Hacienda (BOE) para seguros, ITP o herencias.",
     "worker": "ododex-valor-venal"
   },
   {
@@ -136,7 +136,8 @@
       "campana/*",
       "marca/*/*"
     ],
-    "enPortada": false
+    "enPortada": false,
+    "publicada": false
   },
   {
     "ruta": "/fr/prix-carburants",
@@ -200,7 +201,7 @@
     "ruta": "/fr/permis-points",
     "proyecto": "../permis-points-fr",
     "nombre": "Permis à points & stages",
-    "descripcion": "Simulez le retrait de points et vos amendes selon le Code de la route 2026 et trouvez un stage agréé en préfecture (+4 points).",
+    "descripcion": "Simulez le retrait de points et vos amendes selon le Code de la route 2027 et trouvez un stage agréé en préfecture (+4 points).",
     "worker": "ododex-permis-points",
     "publicada": true
   },
@@ -208,7 +209,7 @@
     "ruta": "/fr/malus-ecologique",
     "proyecto": "../malus-ecologique-fr",
     "nombre": "Malus écologique & poids",
-    "descripcion": "Calculez gratuitement le malus écologique CO₂ 2026 et le malus au poids (WLTP) pour votre véhicule neuf ou importé.",
+    "descripcion": "Calculez gratuitement le malus écologique CO₂ 2027 et le malus au poids (WLTP) pour votre véhicule neuf ou importé.",
     "worker": "ododex-malus-ecologique",
     "publicada": true
   },

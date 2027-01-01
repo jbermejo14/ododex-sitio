@@ -12,7 +12,7 @@ import {
 import { leerSecciones, dirExportacionDeSeccion } from "../lib/ensamblado.mjs";
 
 const DIR_BASE = path.join(import.meta.dirname, "..");
-const REGLAS_REALES = 47;
+const REGLAS_REALES = 51;
 const REGLA = { desde: "/centros", hasta: "/es/itv/centros" };
 
 let tmp;
